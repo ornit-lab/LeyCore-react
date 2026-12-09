@@ -62,7 +62,7 @@ const Avatar = memo(function Avatar({ src, name = '?', size = 42, online, radius
   )
 })
 
-const BOBNIT_AVATAR = '/bobnit-msgr.webp'
+const BOBNIT_AVATAR = `${import.meta.env.BASE_URL}bobnit-msgr.webp`
 
 /* Только Бобнит: прозрачный webp вылезает за плашку — эффект 3D */
 const BobnitAvatar = memo(function BobnitAvatar({ size = 42 }) {
