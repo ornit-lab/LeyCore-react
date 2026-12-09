@@ -1,0 +1,47 @@
+.vault-reader-body {
+  font-size: 1.02rem;
+  line-height: 1.85;
+  color: color-mix(in oklab, var(--color-text) 92%, transparent);
+  letter-spacing: .002em;
+}
+.vault-reader-body p { margin: 0 0 1.15em; white-space: pre-wrap; }
+.vault-reader-body p:last-child { margin-bottom: 0; }
+
+.vault-reader-body.dropcap > p:first-child::first-letter {
+  float: left;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 3.1rem;
+  line-height: .86;
+  padding: .06em .14em 0 0;
+  color: var(--vault-accent, var(--color-plum-hi));
+}
+
+.vault-acro-letter {
+  color: var(--color-brass-hi);
+  font-weight: 800;
+  background: color-mix(in oklab, var(--color-brass) 18%, transparent);
+  border-radius: 4px;
+  padding: 0 .12em;
+  box-shadow: inset 0 -2px 0 color-mix(in oklab, var(--color-brass) 55%, transparent);
+}
+
+.vault-card-cover { position: relative; aspect-ratio: 1 / 1; overflow: hidden; }
+.vault-card-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.23,1,.32,1); }
+.vault-card:hover .vault-card-cover img { transform: scale(1.05); }
+.vault-card-cover::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgb(10 7 16 / .55) 0%, transparent 38%, rgb(10 7 16 / .8) 100%);
+}
+
+.vault-gate-num {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  letter-spacing: .04em;
+  color: var(--color-brass-hi);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vault-card-cover img { transition: none; }
+  .vault-card:hover .vault-card-cover img { transform: none; }
+}

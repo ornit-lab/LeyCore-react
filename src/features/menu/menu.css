@@ -1,0 +1,173 @@
+/* offscreen-карточки браузер не рендерит вовсе: на странице 20–34 карточки */
+.dish-perspective { perspective: 1500px; content-visibility: auto; contain-intrinsic-size: auto 285px; }
+
+.dish-card {
+  position: relative; width: 100%; aspect-ratio: 200 / 290;
+  border-radius: 18px; overflow: hidden; cursor: pointer;
+  transform-style: preserve-3d;
+  background: linear-gradient(180deg, #1A1226, #120C1A);
+  border: 1px solid var(--color-line);
+  box-shadow: 0 20px 40px -14px rgb(0 0 0 / .85);
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px));
+  transition: transform .45s cubic-bezier(.23,1,.32,1), box-shadow .4s ease, border-color .3s;
+}
+.dish-card:hover { --lift: -6px; border-color: color-mix(in oklab, var(--dish-accent) 55%, transparent); box-shadow: 0 30px 58px -18px rgb(0 0 0 / .95); }
+.dish-card:active { --lift: -2px; }
+
+.dish-mica {
+  position: absolute; inset: 0; z-index: 5; pointer-events: none;
+  mix-blend-mode: color-dodge; opacity: .34;
+  background: linear-gradient(135deg,
+    rgb(130 87 190 / 0) 0%, rgb(130 87 190 / .22) 25%,
+    rgb(200 98 138 / .20) 50%, rgb(193 145 63 / .20) 75%,
+    rgb(130 87 190 / 0) 100%);
+  background-size: 400% 400%;
+  animation: dishMica 9s linear infinite;
+  /* анимация background-position + color-dodge = перерисовка карточки каждый кадр.
+     Держим на паузе, пока курсор не на карточке — визуально там же, где её видно. */
+  animation-play-state: paused;
+}
+.dish-card:hover .dish-mica { animation-play-state: running; }
+@keyframes dishMica { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+
+.dish-noise {
+  position: absolute; inset: 0; z-index: 7; pointer-events: none; opacity: .13;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.dish-holo {
+  position: absolute; inset: 0; z-index: 6; pointer-events: none; opacity: 0;
+  transition: opacity .35s ease;
+  background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in oklab, var(--dish-accent) 42%, transparent), transparent 62%);
+  mix-blend-mode: screen;
+}
+.dish-card:hover .dish-holo { opacity: .5; }
+
+.dish-sweep {
+  position: absolute; top: 0; left: -100%; width: 50%; height: 100%; z-index: 15;
+  pointer-events: none; transform: skewX(-25deg); transition: left .5s ease;
+  background: linear-gradient(to right, transparent, rgb(255 255 255 / .16), transparent);
+}
+.dish-card:hover .dish-sweep { left: 150%; transition: left .75s ease; }
+
+.dish-art {
+  position: absolute; top: 4%; left: 5%; right: 5%; height: 62%;
+  border-radius: 12px; overflow: hidden;
+  border: 1px solid rgb(255 255 255 / .05);
+  background: linear-gradient(180deg, #1E1629, #150F1E);
+}
+.dish-art-glow {
+  position: absolute; width: 150%; height: 150%; top: -25%; left: -25%;
+  background: radial-gradient(circle, var(--dish-accent) 0%, transparent 70%);
+  opacity: .22;
+  /* blur(30px) убран: радиальный градиент сам даёт мягкий ореол, а на каждой карточке
+     он переrasterizовывался при каждом кадре анимации */
+  animation: dishGlow 4.5s ease-in-out infinite alternate;
+  animation-play-state: paused;
+}
+.dish-card:hover .dish-art-glow { animation-play-state: running; }
+@keyframes dishGlow { from{transform:scale(.82);opacity:.16} to{transform:scale(1.1);opacity:.34} }
+.dish-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; }
+.dish-art-scrim { position: absolute; inset: 0; z-index: 3; background: linear-gradient(180deg, rgb(10 7 16 / .82) 0%, transparent 42%, rgb(10 7 16 / .55) 100%); }
+
+.dish-head {
+  position: absolute; top: 7%; left: 8%; right: 8%; z-index: 10;
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+}
+.dish-title {
+  font-family: var(--font-display); font-weight: 800; font-size: .72rem;
+  line-height: 1.25; letter-spacing: .02em; text-transform: uppercase; color: #fff;
+  text-shadow: 0 2px 8px rgb(0 0 0 / .9);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.dish-orb {
+  flex: none; width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center;
+  /* без backdrop-filter: 34 размытых слоя на сетку карточек — лишняя работа GPU */
+  background: rgb(255 255 255 / .14);
+  border: 1px solid rgb(255 255 255 / .18);
+  font-family: var(--font-mono); font-size: .72rem; color: var(--color-brass-hi);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .18);
+}
+
+.dish-content {
+  position: absolute; bottom: 4%; left: 5%; right: 5%; height: 34%; z-index: 10;
+  padding: 10px; box-sizing: border-box; overflow: hidden;
+  border-radius: 10px; border-top: 1px solid rgb(255 255 255 / .09);
+  background: rgb(16 11 22 / .94);
+  transition: height .38s cubic-bezier(.23,1,.32,1);
+}
+.dish-card:hover .dish-content { height: 60%; }
+
+.dish-rarity {
+  display: inline-block; font-family: var(--font-mono); font-size: .53rem;
+  letter-spacing: .08em; text-transform: uppercase; padding: 2px 7px; border-radius: 99px;
+  color: var(--dish-accent);
+  background: color-mix(in oklab, var(--dish-accent) 12%, transparent);
+  border: 1px solid color-mix(in oklab, var(--dish-accent) 34%, transparent);
+}
+.dish-ability {
+  display: flex; align-items: center; gap: 6px; margin-top: 7px;
+  font-weight: 800; font-size: .7rem; color: #fff;
+}
+.dish-ability::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--dish-accent), transparent); }
+.dish-desc {
+  margin-top: 5px; font-size: .63rem; line-height: 1.45; color: var(--color-muted);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.dish-card:hover .dish-desc { -webkit-line-clamp: 3; }
+
+.dish-extra { opacity: 0; transform: translateY(8px); transition: opacity .3s ease .06s, transform .3s ease .06s; }
+.dish-card:hover .dish-extra { opacity: 1; transform: none; }
+
+.dish-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 8px; }
+.dish-stat { display: flex; flex-direction: column; align-items: center; border-right: 1px solid rgb(255 255 255 / .09); }
+.dish-stat:last-child { border-right: none; }
+.dish-stat-l { font-size: .48rem; letter-spacing: .06em; text-transform: uppercase; color: var(--color-faint); }
+.dish-stat-v { font-family: var(--font-mono); font-size: .78rem; color: #fff; }
+
+.dish-acts { display: flex; gap: 5px; margin-top: 8px; }
+.dish-act {
+  flex: 1; padding: 5px 4px; border-radius: 7px; cursor: pointer;
+  font-family: var(--font-display); font-size: .56rem; font-weight: 700;
+  border: 1px solid var(--color-line); background: var(--color-raised); color: var(--color-text);
+  transition: filter .15s, border-color .15s, transform .08s;
+}
+.dish-act:hover { filter: brightness(1.18); border-color: var(--dish-accent); }
+.dish-act:active { transform: translateY(1px); }
+.dish-act.primary {
+  background: linear-gradient(180deg, color-mix(in oklab, var(--dish-accent) 82%, #fff), var(--dish-accent));
+  border-color: color-mix(in oklab, var(--dish-accent) 60%, #000); color: #fff;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .2);
+}
+
+.dish-fav {
+  position: absolute; top: 7%; right: 8%; z-index: 20;
+  display: none;
+}
+
+@media (hover: none) {
+  .dish-content { height: 60%; }
+  .dish-extra { opacity: 1; transform: none; }
+  .dish-desc { -webkit-line-clamp: 3; }
+  .dish-card { transform: none !important; }
+}
+
+/* Мобильные размеры держим здесь: menu.css подключается позже mobile.css,
+   поэтому правила для .dish-* из mobile.css перекрывались базовыми и не работали. */
+@media (max-width: 768px) {
+  .dish-perspective { perspective: 900px; }
+  .dish-title { font-size: .66rem; }
+  .dish-orb { width: 26px; height: 26px; font-size: .64rem; }
+  .dish-content { padding: 8px; }
+  .dish-desc { font-size: .6rem; }
+  .dish-stat-v { font-size: .7rem; }
+  .dish-acts { gap: 6px; margin-top: 9px; }
+  .dish-act { font-size: .72rem; min-height: 36px; padding: 9px 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dish-mica, .dish-art-glow { animation: none; }
+  .dish-card { transform: none !important; transition: box-shadow .2s; }
+  .dish-sweep { display: none; }
+}

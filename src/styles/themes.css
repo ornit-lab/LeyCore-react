@@ -1,0 +1,116 @@
+/* Всё, что было захардкожено в старых CSS-файлах, теперь тянет живые токены темы */
+body .arc-cabinet {
+  border-color: var(--color-line);
+  background:
+    radial-gradient(120% 80% at 50% -10%, color-mix(in oklab, var(--color-plum) 30%, transparent), transparent 60%),
+    linear-gradient(180deg, var(--color-raised), var(--color-base));
+}
+body .arc-trim { background: linear-gradient(90deg, transparent, var(--color-brass), var(--color-rose), var(--color-plum), transparent); }
+body .arc-reel-well {
+  background: linear-gradient(180deg, var(--color-ink), var(--color-panel) 50%, var(--color-ink));
+  border-color: var(--color-line);
+}
+body .arc-reel-well.is-hit { border-color: var(--color-brass); }
+body .arc-payline {
+  border-top-color: color-mix(in oklab, var(--color-brass) 35%, transparent);
+  border-bottom-color: color-mix(in oklab, var(--color-brass) 35%, transparent);
+  background: linear-gradient(90deg, color-mix(in oklab, var(--color-brass) 8%, transparent), transparent 40%, transparent 60%, color-mix(in oklab, var(--color-brass) 8%, transparent));
+}
+body .arc-lever {
+  color: var(--color-ink);
+  border-color: color-mix(in oklab, var(--color-brass) 55%, #000);
+  background: linear-gradient(180deg, var(--color-brass-hi), var(--color-brass) 60%, color-mix(in oklab, var(--color-brass) 68%, #000));
+}
+body .arc-chip-hud {
+  border-color: color-mix(in oklab, var(--color-brass) 42%, transparent);
+  background: linear-gradient(180deg, color-mix(in oklab, var(--color-brass) 15%, transparent), color-mix(in oklab, var(--color-brass) 5%, transparent));
+}
+body .arc-bobnit { border-color: var(--color-line); background: linear-gradient(180deg, var(--color-raised), var(--color-panel)); }
+body .arc-bobnit.is-loss { border-color: color-mix(in oklab, var(--color-crimson) 55%, transparent); background: linear-gradient(180deg, color-mix(in oklab, var(--color-crimson) 16%, var(--color-panel)), var(--color-base)); }
+body .arc-bobnit.is-win { border-color: color-mix(in oklab, var(--color-ok) 55%, transparent); background: linear-gradient(180deg, color-mix(in oklab, var(--color-ok) 16%, var(--color-panel)), var(--color-base)); }
+body .arc-canvas-frame { border-color: var(--color-line); background: var(--color-ink); }
+body .arc-arena {
+  border-color: var(--color-line);
+  background:
+    radial-gradient(60% 60% at 50% 50%, color-mix(in oklab, var(--color-plum) 18%, transparent), transparent 70%),
+    repeating-linear-gradient(45deg, var(--color-base) 0 12px, var(--color-panel) 12px 24px);
+}
+body .arc-clicker-stage {
+  border-color: color-mix(in oklab, var(--color-brass) 35%, transparent);
+  background: radial-gradient(80% 70% at 50% 30%, var(--color-raised), var(--color-ink));
+}
+body .arc-tab { border-color: var(--color-line); background: linear-gradient(180deg, var(--color-raised), var(--color-panel)); }
+body .arc-tab.is-on {
+  border-color: color-mix(in oklab, var(--color-brass) 55%, transparent);
+  background: linear-gradient(180deg, color-mix(in oklab, var(--color-brass) 17%, transparent), color-mix(in oklab, var(--color-brass) 5%, transparent));
+}
+body .arc-ach-row { border-color: var(--color-line-soft); background: color-mix(in oklab, var(--color-base) 60%, transparent); }
+body .arc-ach-row.is-got { border-color: color-mix(in oklab, var(--color-brass) 45%, transparent); background: color-mix(in oklab, var(--color-brass) 9%, transparent); }
+body .arc-pass-rail { background: var(--color-raised); }
+body .arc-pass-fill { background: linear-gradient(90deg, var(--color-plum), var(--color-rose) 55%, var(--color-brass)); }
+body .arc-burger-target { border-color: color-mix(in oklab, var(--color-brass) 50%, transparent); background: color-mix(in oklab, var(--color-brass) 9%, transparent); }
+
+body .dish-card { background: linear-gradient(180deg, var(--color-raised), var(--color-base)); }
+body .dish-art { background: linear-gradient(180deg, var(--color-raised), var(--color-panel)); }
+body .dish-content { background: color-mix(in oklab, var(--color-base) 90%, transparent); }
+body .dish-mica {
+  background: linear-gradient(135deg,
+    color-mix(in oklab, var(--color-plum-hi) 0%, transparent) 0%,
+    color-mix(in oklab, var(--color-plum-hi) 22%, transparent) 25%,
+    color-mix(in oklab, var(--color-rose-hi) 20%, transparent) 50%,
+    color-mix(in oklab, var(--color-brass) 20%, transparent) 75%,
+    color-mix(in oklab, var(--color-plum-hi) 0%, transparent) 100%);
+  background-size: 400% 400%;
+}
+body .dish-art-scrim { background: linear-gradient(180deg, color-mix(in oklab, var(--color-ink) 82%, transparent) 0%, transparent 42%, color-mix(in oklab, var(--color-ink) 55%, transparent) 100%); }
+
+/* Кластер аркады в сайдбаре */
+.nav-arcade-cluster {
+  border: 1px solid color-mix(in oklab, var(--color-brass) 30%, transparent);
+  background: linear-gradient(180deg, color-mix(in oklab, var(--color-brass) 7%, transparent), transparent);
+  border-radius: var(--radius-lg);
+  padding: 8px;
+}
+.nav-arcade-cluster.is-live { animation: clusterBreath 4.5s ease-in-out infinite; }
+@keyframes clusterBreath {
+  0%,100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-brass) 0%, transparent); }
+  50% { box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-brass) 12%, transparent); }
+}
+.nav-arcade-link {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 11px; border-radius: var(--radius-md);
+  border: 1px solid transparent; color: var(--color-muted);
+  font-size: .875rem; transition: border-color .16s, background .16s, color .16s;
+}
+.nav-arcade-link:hover { color: var(--color-text); background: var(--color-raised); border-color: var(--color-line); }
+.nav-arcade-link.is-active {
+  color: var(--color-brass-hi);
+  border-color: color-mix(in oklab, var(--color-brass) 55%, transparent);
+  background: color-mix(in oklab, var(--color-brass) 14%, transparent);
+}
+.arc-switch {
+  position: relative; width: 46px; height: 24px; flex: none;
+  border-radius: 99px; cursor: pointer;
+  border: 1px solid var(--color-line); background: var(--color-raised);
+  transition: background .2s, border-color .2s;
+}
+.arc-switch.is-on { background: color-mix(in oklab, var(--color-brass) 30%, var(--color-raised)); border-color: var(--color-brass); }
+.arc-switch-knob {
+  position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 99px;
+  background: var(--color-faint); transition: transform .22s cubic-bezier(.2,.9,.2,1), background .2s;
+}
+.arc-switch.is-on .arc-switch-knob { transform: translateX(22px); background: var(--color-brass-hi); }
+
+.theme-swatch-row { display: flex; gap: 4px; }
+.theme-swatch { width: 100%; height: 26px; border-radius: 6px; border: 1px solid rgb(255 255 255 / .09); }
+
+.bobnit-sleep-cloud {
+  position: absolute; top: -6px; right: -2px;
+  font-family: var(--font-display); font-weight: 800; font-size: .72rem;
+  color: var(--color-brass-hi); animation: sleepFloat 2.6s ease-in-out infinite;
+}
+@keyframes sleepFloat { 0%,100% { transform: translateY(0); opacity: .75 } 50% { transform: translateY(-6px); opacity: 1 } }
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-arcade-cluster.is-live, .bobnit-sleep-cloud { animation: none; }
+}

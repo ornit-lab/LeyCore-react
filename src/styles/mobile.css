@@ -1,0 +1,94 @@
+/* ============ ОБЩАЯ МОБИЛЬНАЯ АДАПТАЦИЯ + ЭКОНОМИЯ GPU ============ */
+html, body { max-width: 100%; overflow-x: hidden; }
+img, video, canvas { max-width: 100%; }
+
+@media (max-width: 768px) {
+  /* фон не анимируется на телефонах — минус постоянная перекраска */
+  .aurora { animation: none !important; }
+  .grain { opacity: .03; }
+
+  /* шапка */
+  .lamp-btn { width: 32px; height: 46px; }
+  .lamp-bulb { width: 21px; height: 25px; }
+  .lamp-halo { width: 84px; height: 84px; }
+  .lamp-cord { height: 22px; top: -14px; }
+
+  /* кнопки-иконки в шапке */
+  header .btn, header button { min-height: 36px; }
+
+  /* карточки меню: размеры .dish-* живут в features/menu/menu.css —
+     этот файл подключается раньше, поэтому правила здесь перекрывались базовыми */
+
+  /* словарь: алфавит в одну прокручиваемую ленту */
+  .dict-alpha-strip { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; -webkit-overflow-scrolling: touch; }
+  .dict-alpha-strip > button { flex: none; }
+
+  /* аркада */
+  .arc-cabinet > div { padding: 14px !important; }
+  .arc-wheel-stage { width: min(210px, 68vw); height: min(210px, 68vw); }
+  .tc-wheel-stage { width: min(210px, 68vw); height: min(210px, 68vw); }
+  .arc-lever { padding: 13px 14px; font-size: .8rem; }
+  .arc-tab { padding: 10px; gap: 8px; }
+  .arc-ach-row { padding: 9px 10px; gap: 9px; }
+  .arc-clicker-stage img { width: 100%; }
+
+  /* терракор */
+  .tc-hero { padding: 30px 14px 46px; }
+  .tc-flask { width: 50px; height: 108px; }
+  .tc-flask.big { width: 58px; height: 126px; }
+  .tc-flask-row { gap: 14px; }
+  .tc-char { width: 92px; height: 92px; }
+  .tc-tab { padding: 10px 6px; font-size: .68rem; }
+  .tc-dist-grid { grid-template-columns: 1fr; }
+  .tc-pp-grid { grid-template-columns: 1fr; }
+  .tc-quest-btns { right: -26px; }
+  .echo-fab { width: 108px; }
+  .echo-stage { width: 92px; height: 92px; }
+  .echo-main { grid-template-columns: 1fr; grid-template-rows: minmax(220px, 1fr) auto; }
+  .echo-side { max-height: 44vh; border-left: 0; border-top: 1px solid var(--color-line); }
+  .echo-win, .tc-pano-box { height: min(92vh, 900px); border-radius: 14px; }
+  .tc-top-btn { right: 12px; bottom: 84px; }
+
+  /* плеер */
+  .tc-mic { width: 96px; height: 96px; }
+  .tc-mic-core { width: 56px; height: 56px; }
+  .tc-timer { font-size: 1.2rem; }
+  .tc-memo-card { flex-wrap: wrap; }
+  .tc-memo-card audio { flex-basis: 100%; order: 3; }
+
+  /* витрины */
+  .vault-card-cover { aspect-ratio: 16/10; }
+  .grim-tome { max-height: 92vh; }
+  .grim-body { padding: 16px 16px 20px; }
+  .grim-body p { font-size: .9rem; line-height: 1.75; }
+}
+
+@media (max-width: 480px) {
+  .arc-reel-well { border-radius: 10px; }
+  .masthead-word { letter-spacing: 0; }
+  .tc-flask-row { gap: 10px; }
+  .tc-flask { width: 42px; height: 92px; }
+  .tc-flask.big { width: 48px; height: 106px; }
+  .tc-flask-pct { font-size: .88rem; }
+  .tc-char { width: 74px; height: 74px; }
+  .echo-fab { width: 92px; }
+  .echo-stage { width: 78px; height: 78px; }
+  .echo-sphere { width: 17px; height: 17px; }
+}
+
+/* крупные пальцы: минимальная зона нажатия */
+@media (hover: none) {
+  button, [role="button"], .nav-arcade-link { min-height: 38px; }
+  .grim-dot { width: 12px; height: 12px; }
+  /* ползунок громкости/позиции в плеере — палец больше не промахивается */
+  .lyr-scrub { display: flex; align-items: center; min-height: 34px; }
+}
+
+/* системная настройка «меньше движения» глушит всю декоративную анимацию */
+@media (prefers-reduced-motion: reduce) {
+  .aurora, .grim-ring, .grim-book, .echo-ring, .echo-sphere,
+  .tc-arrow, .tc-flask-bub, .echo-steam i, .nav-arcade-cluster.is-live {
+    animation: none !important;
+  }
+  * { scroll-behavior: auto !important; }
+}

@@ -1,0 +1,60 @@
+.auth-scrim { position: fixed; inset: 0; z-index: 500; background: rgb(5 3 10 / .93); backdrop-filter: blur(9px); display: grid; place-items: center; padding: 16px; }
+.auth-card {
+  position: relative; width: min(460px, 100%); border-radius: 22px; overflow: hidden;
+  border: 1px solid var(--color-line);
+  background: radial-gradient(120% 80% at 50% -10%, color-mix(in oklab, var(--color-plum) 32%, transparent), transparent 62%),
+              linear-gradient(180deg, var(--color-raised), var(--color-base));
+  box-shadow: 0 44px 100px -34px rgb(0 0 0 / .96), inset 0 1px 0 rgb(255 255 255 / .06);
+}
+.auth-top { padding: 26px 26px 0; text-align: center; }
+.auth-mark {
+  font-family: "Cinzel Decorative", serif; font-weight: 900; font-size: 1.9rem; line-height: 1;
+  background: linear-gradient(96deg, #FF2D55, #FF1E8E 40%, #C13FE8 78%, #8B5CF6);
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+}
+.auth-sub { margin-top: 8px; font-size: .82rem; line-height: 1.5; color: var(--color-muted); }
+.auth-tabs { display: flex; gap: 6px; margin: 20px 26px 0; }
+.auth-tab {
+  flex: 1; padding: 9px 6px; border-radius: 10px; cursor: pointer;
+  border: 1px solid var(--color-line); background: var(--color-ink); color: var(--color-muted);
+  font-family: var(--font-display); font-size: .72rem; font-weight: 700; transition: .16s;
+}
+.auth-tab:hover { color: var(--color-text); }
+.auth-tab.on { color: var(--color-brass-hi); border-color: color-mix(in oklab, var(--color-brass) 55%, transparent); background: color-mix(in oklab, var(--color-brass) 14%, transparent); }
+.auth-body { padding: 18px 26px 26px; display: flex; flex-direction: column; gap: 12px; }
+.auth-label { font-family: var(--font-mono); font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; color: var(--color-faint); }
+.auth-input {
+  width: 100%; padding: 12px 14px; border-radius: 12px; outline: none;
+  border: 1px solid var(--color-line); background: var(--color-ink); color: var(--color-text);
+  font-family: var(--font-sans); font-size: .9rem; transition: border-color .16s;
+}
+.auth-input:focus { border-color: color-mix(in oklab, var(--color-plum) 70%, transparent); }
+.auth-msg { padding: 10px 12px; border-radius: 10px; font-size: .78rem; line-height: 1.45; border: 1px solid; }
+.auth-msg.err { color: var(--color-crimson-hi); border-color: color-mix(in oklab, var(--color-crimson) 50%, transparent); background: color-mix(in oklab, var(--color-crimson) 12%, transparent); }
+.auth-msg.ok { color: var(--color-ok); border-color: color-mix(in oklab, var(--color-ok) 50%, transparent); background: color-mix(in oklab, var(--color-ok) 12%, transparent); }
+.auth-hint { font-size: .72rem; color: var(--color-faint); line-height: 1.45; }
+.auth-nick-state { display: flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: .7rem; }
+
+.auth-door {
+  display: flex; align-items: center; gap: 7px; padding: 8px 12px; border-radius: 10px; cursor: pointer;
+  border: 1px solid color-mix(in oklab, var(--color-crimson) 60%, transparent);
+  background: linear-gradient(180deg, color-mix(in oklab, var(--color-crimson-hi) 85%, #000), var(--color-crimson));
+  color: #fff; font-family: var(--font-display); font-size: .7rem; font-weight: 800;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .22), 0 3px 10px -4px rgb(0 0 0 / .8);
+  transition: filter .15s, transform .08s;
+}
+.auth-door:hover { filter: brightness(1.12); }
+.auth-door:active { transform: translateY(1px); }
+.auth-swap {
+  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; cursor: pointer;
+  border: 1px solid var(--color-line); background: var(--color-raised); color: var(--color-muted); transition: .15s;
+}
+.auth-swap:hover { color: var(--color-brass-hi); border-color: color-mix(in oklab, var(--color-brass) 55%, transparent); }
+.auth-chip {
+  display: flex; align-items: center; gap: 8px; padding: 5px 10px 5px 5px; border-radius: 99px;
+  border: 1px solid var(--color-line); background: var(--color-raised); cursor: pointer; transition: .15s;
+}
+.auth-chip:hover { border-color: color-mix(in oklab, var(--color-plum) 55%, transparent); }
+.auth-chip img, .auth-chip .fb { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; flex: none; }
+.auth-chip .fb { display: grid; place-items: center; background: linear-gradient(150deg, var(--color-plum-hi), var(--color-rose)); color: #fff; font-family: var(--font-display); font-size: .7rem; font-weight: 800; }
+@media (max-width: 768px) { .auth-door span, .auth-chip .nm { display: none; } .auth-door { padding: 8px 10px; } }

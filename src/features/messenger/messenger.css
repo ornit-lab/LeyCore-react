@@ -1,0 +1,164 @@
+.msgr-scrim { position: fixed; inset: 0; background: rgb(5 3 10 / .86); backdrop-filter: blur(7px); }
+.msgr-shell {
+  position: fixed; inset: 0; margin: auto; z-index: 310;
+  width: min(1240px, calc(100vw - 20px)); height: min(88vh, 860px);
+  display: grid; grid-template-columns: 322px 1fr; overflow: hidden;
+  border-radius: 20px; border: 1px solid var(--color-line);
+  background: linear-gradient(180deg, var(--color-panel), var(--color-base));
+  box-shadow: 0 44px 100px -34px rgb(0 0 0 / .96), inset 0 1px 0 rgb(255 255 255 / .05);
+  contain: layout paint;
+}
+.msgr-shell.wide { grid-template-columns: 1fr; }
+
+/* ── сайдбар ── */
+.msgr-side { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--color-line); background: color-mix(in oklab, var(--color-ink) 48%, transparent); }
+.msgr-me { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--color-line); }
+.msgr-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 10px 10px 8px; }
+.msgr-tab {
+  display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 2px; border-radius: 10px; cursor: pointer;
+  border: 1px solid var(--color-line); background: var(--color-ink); color: var(--color-faint);
+  font-family: var(--font-mono); font-size: .54rem; letter-spacing: .06em; text-transform: uppercase; transition: .15s;
+}
+.msgr-tab:hover { color: var(--color-text); }
+.msgr-tab.on { color: var(--color-brass-hi); border-color: color-mix(in oklab, var(--color-brass) 55%, transparent); background: color-mix(in oklab, var(--color-brass) 14%, transparent); }
+.msgr-search { display: flex; align-items: center; gap: 8px; margin: 0 10px 8px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--color-line); background: var(--color-ink); }
+.msgr-search input { width: 100%; background: none; border: 0; outline: none; padding: 9px 0; font-size: .82rem; color: var(--color-text); }
+.msgr-list { flex: 1; overflow-y: auto; padding: 0 8px 10px; overscroll-behavior: contain; }
+
+.msgr-item { display: flex; gap: 10px; align-items: center; width: 100%; padding: 9px 10px; border-radius: 12px; border: 1px solid transparent; background: none; cursor: pointer; text-align: left; transition: background .15s, border-color .15s; }
+.msgr-item:hover { background: var(--color-raised); }
+.msgr-item.on { border-color: color-mix(in oklab, var(--color-plum) 55%, transparent); background: color-mix(in oklab, var(--color-plum) 14%, transparent); }
+.msgr-av { position: relative; flex: none; border-radius: 12px; display: grid; place-items: center; overflow: hidden; font-family: var(--font-display); font-weight: 800; color: #fff; background: linear-gradient(150deg, var(--color-plum-hi), var(--color-rose)); }
+.msgr-av img { width: 100%; height: 100%; object-fit: cover; }
+.msgr-av .dot { position: absolute; right: -1px; bottom: -1px; width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--color-base); background: var(--color-ok); }
+.msgr-nm { font-family: var(--font-display); font-size: .82rem; font-weight: 800; color: var(--color-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.msgr-pv { font-size: .73rem; color: var(--color-faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+.msgr-tm { font-family: var(--font-mono); font-size: .58rem; color: var(--color-faint); flex: none; }
+.msgr-badge { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 99px; display: grid; place-items: center; background: linear-gradient(160deg, var(--color-rose-hi), var(--color-crimson)); color: #fff; font-family: var(--font-mono); font-size: .62rem; font-weight: 700; flex: none; }
+
+/* ── основная область ── */
+.msgr-main { display: flex; flex-direction: column; min-height: 0; min-width: 0; position: relative; }
+.msgr-head { display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-bottom: 1px solid var(--color-line); background: color-mix(in oklab, var(--color-panel) 82%, transparent); }
+.msgr-head-id { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+.msgr-ico { width: 34px; height: 34px; flex: none; display: grid; place-items: center; border-radius: 9px; border: 1px solid var(--color-line); background: var(--color-raised); color: var(--color-muted); cursor: pointer; transition: color .15s, border-color .15s; }
+.msgr-ico:hover { color: var(--color-text); border-color: color-mix(in oklab, var(--color-plum) 55%, transparent); }
+.msgr-ico.on { color: var(--color-brass-hi); border-color: color-mix(in oklab, var(--color-brass) 55%, transparent); }
+.msgr-ico.danger:hover { color: var(--color-crimson-hi); border-color: var(--color-crimson); }
+.msgr-ico:disabled { opacity: .4; cursor: not-allowed; }
+
+.msgr-find { display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-bottom: 1px solid var(--color-line); background: var(--color-ink); }
+.msgr-find input { flex: 1; background: none; border: 0; outline: none; color: var(--color-text); font-size: .82rem; }
+
+.msgr-thread { flex: 1; overflow-y: auto; padding: 14px 16px; display: flex; flex-direction: column; gap: 3px; overscroll-behavior: contain; }
+.msgr-day { align-self: center; margin: 12px 0 8px; padding: 3px 12px; border-radius: 99px; border: 1px solid var(--color-line); background: var(--color-ink); font-family: var(--font-mono); font-size: .58rem; letter-spacing: .08em; text-transform: uppercase; color: var(--color-faint); }
+.msgr-row { display: flex; width: 100%; content-visibility: auto; contain-intrinsic-size: auto 74px; }
+.msgr-row.me { justify-content: flex-end; }
+.msgr-row.fresh { animation: msgrIn .2s cubic-bezier(.16,1,.3,1) both; }
+@keyframes msgrIn { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
+.msgr-bub { position: relative; max-width: min(560px, 78%); padding: 8px 12px; border-radius: 15px; border: 1px solid var(--color-line); background: var(--color-raised); font-size: .875rem; line-height: 1.55; color: var(--color-text); word-break: break-word; }
+.msgr-row.me .msgr-bub { background: linear-gradient(160deg, color-mix(in oklab, var(--color-plum) 42%, var(--color-raised)), color-mix(in oklab, var(--color-plum-deep) 62%, var(--color-raised))); border-color: color-mix(in oklab, var(--color-plum) 50%, transparent); border-bottom-right-radius: 5px; }
+.msgr-row.them .msgr-bub { border-bottom-left-radius: 5px; }
+.msgr-bub.bare { background: none !important; border: 0 !important; padding: 2px; }
+.msgr-bub mark { background: color-mix(in oklab, var(--color-brass) 42%, transparent); color: var(--color-brass-hi); border-radius: 3px; padding: 0 2px; }
+.msgr-bub strong { color: #fff } .msgr-bub em { color: var(--color-rose-hi) }
+.msgr-author { font-family: var(--font-display); font-size: .66rem; font-weight: 800; color: var(--color-brass-hi); margin-bottom: 3px; }
+.msgr-quote { border-left: 3px solid var(--color-brass); padding: 3px 8px; margin-bottom: 6px; border-radius: 5px; background: color-mix(in oklab, var(--color-brass) 10%, transparent); font-size: .72rem; color: var(--color-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.msgr-meta { display: flex; align-items: center; gap: 5px; justify-content: flex-end; margin-top: 4px; font-family: var(--font-mono); font-size: .56rem; color: var(--color-faint); }
+.msgr-dots { position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 7px; border: 1px solid var(--color-line); background: color-mix(in oklab, var(--color-ink) 82%, transparent); color: var(--color-muted); cursor: pointer; opacity: 0; transition: opacity .15s; }
+.msgr-bub:hover .msgr-dots, .msgr-dots:focus-visible { opacity: 1; }
+.msgr-photo { display: block; max-width: 320px; width: 100%; border-radius: 11px; border: 1px solid var(--color-line); cursor: zoom-in; }
+.msgr-sticker { width: 112px; height: 112px; display: block; }
+
+/* ── контекстное меню: fixed-слой + absolute-карточка, никогда не съезжает ── */
+.msgr-menu-layer { position: fixed; inset: 0; z-index: 420; }
+.msgr-menu {
+  position: absolute; min-width: 196px; padding: 5px; border-radius: 13px;
+  border: 1px solid var(--color-line); background: var(--color-panel);
+  box-shadow: 0 24px 54px -18px rgb(0 0 0 / .95), inset 0 1px 0 rgb(255 255 255 / .05);
+  animation: msgrMenuIn .13s ease-out both;
+}
+@keyframes msgrMenuIn { from { opacity: 0; transform: scale(.96) } to { opacity: 1; transform: none } }
+.msgr-menu button {
+  display: flex; align-items: center; gap: 9px; width: 100%; padding: 9px 10px; border-radius: 9px;
+  border: 0; background: none; cursor: pointer; text-align: left;
+  font-family: var(--font-sans); font-size: .8rem; color: var(--color-text); transition: background .13s;
+}
+.msgr-menu button:hover { background: var(--color-raised); }
+.msgr-menu button.danger { color: var(--color-crimson-hi); }
+.msgr-menu button.danger:hover { background: color-mix(in oklab, var(--color-crimson) 16%, transparent); }
+.msgr-menu .sep { height: 1px; margin: 4px 6px; background: var(--color-line); }
+
+/* ── голосовое ── */
+.msgr-voice { display: flex; align-items: center; gap: 10px; min-width: 232px; }
+.msgr-vplay { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 50%; cursor: pointer; border: 1px solid color-mix(in oklab, var(--color-brass) 55%, transparent); background: linear-gradient(180deg, var(--color-brass-hi), var(--color-brass)); color: var(--color-ink); box-shadow: inset 0 1px 0 rgb(255 255 255 / .4); }
+.msgr-wave { display: flex; align-items: center; gap: 2px; height: 30px; flex: 1; cursor: pointer; }
+.msgr-wave i { flex: 1; min-width: 2px; border-radius: 2px; background: color-mix(in oklab, var(--color-faint) 70%, transparent); transition: background .1s; }
+.msgr-wave i.hi { background: color-mix(in oklab, var(--color-rose-hi) 80%, transparent); }
+.msgr-wave i.played { background: var(--color-brass-hi); }
+.msgr-vtime { font-family: var(--font-mono); font-size: .6rem; color: var(--color-faint); margin-top: 2px; }
+
+/* ── композер ── */
+.msgr-ctx { display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-top: 1px solid var(--color-line); background: color-mix(in oklab, var(--color-brass) 9%, var(--color-ink)); }
+.msgr-ctx span { flex: 1; min-width: 0; font-size: .75rem; color: var(--color-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.msgr-comp { display: flex; align-items: flex-end; gap: 8px; padding: 10px 14px 14px; }
+.msgr-input { flex: 1; min-height: 42px; max-height: 130px; resize: none; padding: 11px 13px; border-radius: 12px; border: 1px solid var(--color-line); background: var(--color-ink); color: var(--color-text); font-family: var(--font-sans); font-size: .875rem; outline: none; transition: border-color .15s; }
+.msgr-input:focus { border-color: color-mix(in oklab, var(--color-plum) 65%, transparent); }
+.msgr-send { width: 42px; height: 42px; flex: none; display: grid; place-items: center; border-radius: 12px; cursor: pointer; color: #fff; border: 1px solid var(--color-plum-deep); background: linear-gradient(180deg, var(--color-plum-hi), var(--color-plum)); box-shadow: inset 0 1px 0 rgb(255 255 255 / .2); transition: filter .15s, transform .08s; }
+.msgr-send:hover:not(:disabled) { filter: brightness(1.12) } .msgr-send:active:not(:disabled) { transform: translateY(1px) } .msgr-send:disabled { opacity: .45; cursor: not-allowed }
+.msgr-rec { display: flex; align-items: center; gap: 10px; padding: 10px 14px 14px; }
+.msgr-rec-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--color-crimson-hi); animation: msgrPulse 1s infinite; flex: none; }
+@keyframes msgrPulse { 0%,100% { opacity: 1 } 50% { opacity: .3 } }
+.msgr-rec-wave { display: flex; align-items: center; gap: 2px; height: 34px; flex: 1; }
+.msgr-rec-wave i { flex: 1; min-width: 2px; border-radius: 2px; background: color-mix(in oklab, var(--color-brass) 55%, transparent); transition: height .07s linear; }
+.msgr-rec-wave i.loud { background: var(--color-crimson-hi); }
+
+.msgr-stickers { border-top: 1px solid var(--color-line); background: var(--color-ink); padding: 12px 14px; overflow: hidden; }
+.msgr-sticker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 8px; max-height: 186px; overflow-y: auto; }
+.msgr-sticker-btn { padding: 6px; border-radius: 12px; border: 1px solid var(--color-line); background: var(--color-panel); cursor: pointer; transition: border-color .15s, transform .12s; }
+.msgr-sticker-btn:hover { border-color: var(--color-brass); transform: translateY(-2px); }
+.msgr-sticker-btn img { width: 100%; aspect-ratio: 1; display: block }
+.msgr-sticker-btn span { display: block; margin-top: 3px; font-family: var(--font-mono); font-size: .53rem; color: var(--color-faint); text-align: center }
+
+.msgr-typing { display: inline-flex; gap: 4px; align-items: center; padding: 9px 13px }
+.msgr-typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--color-brass-hi); animation: msgrDot 1.1s infinite ease-in-out }
+.msgr-typing i:nth-child(2) { animation-delay: .16s } .msgr-typing i:nth-child(3) { animation-delay: .32s }
+@keyframes msgrDot { 0%,60%,100% { opacity: .3; transform: translateY(0) } 30% { opacity: 1; transform: translateY(-4px) } }
+
+.msgr-quick { display: flex; gap: 6px; padding: 8px 14px 0; flex-wrap: wrap }
+.msgr-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 99px; border: 1px solid var(--color-line); background: var(--color-raised); color: var(--color-muted); font-size: .72rem; cursor: pointer; transition: .15s }
+.msgr-chip:hover { color: var(--color-brass-hi); border-color: color-mix(in oklab, var(--color-brass) 55%, transparent) }
+
+/* ── сетки людей / каналов / ленты ── */
+.msgr-scroll { flex: 1; overflow-y: auto; padding: 16px; overscroll-behavior: contain }
+.msgr-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(258px, 1fr)) }
+.msgr-tile { border-radius: 15px; border: 1px solid var(--color-line); background: linear-gradient(180deg, var(--color-raised), var(--color-panel)); padding: 14px; transition: border-color .16s }
+.msgr-tile:hover { border-color: color-mix(in oklab, var(--color-plum) 45%, transparent) }
+.msgr-post { border-radius: 16px; border: 1px solid var(--color-line); background: linear-gradient(180deg, var(--color-raised), var(--color-panel)); padding: 15px; margin-bottom: 12px }
+.msgr-post-body { font-size: .89rem; line-height: 1.62; color: var(--color-text); white-space: pre-wrap; word-break: break-word }
+.msgr-post-bar { display: flex; align-items: center; gap: 8px; margin-top: 11px; padding-top: 10px; border-top: 1px solid var(--color-line-soft) }
+.msgr-react { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 99px; border: 1px solid var(--color-line); background: var(--color-ink); color: var(--color-muted); font-family: var(--font-mono); font-size: .68rem; cursor: pointer; transition: .15s }
+.msgr-react:hover { color: var(--color-text) }
+.msgr-react.on { color: var(--color-rose-hi); border-color: color-mix(in oklab, var(--color-rose) 55%, transparent); background: color-mix(in oklab, var(--color-rose) 14%, transparent) }
+.msgr-empty { padding: 48px 20px; text-align: center; color: var(--color-faint); font-size: .86rem }
+
+.msgr-lightbox { position: fixed; inset: 0; z-index: 440; display: grid; place-items: center; background: rgb(4 2 8 / .94); padding: 20px; cursor: zoom-out }
+.msgr-lightbox img { max-width: 100%; max-height: 100%; border-radius: 12px; border: 1px solid var(--color-line) }
+
+.msgr-fab { position: fixed; right: 22px; z-index: 90; display: flex; align-items: center; gap: 10px; padding: 13px 18px 13px 15px; border-radius: 99px; cursor: pointer; color: var(--color-ink); border: 1px solid color-mix(in oklab, var(--color-brass) 60%, #000); background: linear-gradient(150deg, var(--color-brass-hi), var(--color-rose-hi) 55%, var(--color-plum-hi)); box-shadow: 0 12px 30px -10px rgb(0 0 0 / .9), inset 0 1px 0 rgb(255 255 255 / .35); transition: transform .16s cubic-bezier(.2,.9,.2,1), filter .16s }
+.msgr-fab:hover { transform: translateY(-3px) scale(1.03); filter: brightness(1.07) }
+.msgr-fab-label { font-family: var(--font-display); font-weight: 800; font-size: .8rem }
+.msgr-fab-ring { position: absolute; inset: -5px; border-radius: 99px; border: 2px solid color-mix(in oklab, var(--color-brass) 65%, transparent); animation: msgrRing 3.2s ease-out infinite; pointer-events: none }
+@keyframes msgrRing { 0% { opacity: .65; transform: scale(.95) } 65% { opacity: 0; transform: scale(1.14) } 100% { opacity: 0 } }
+.msgr-fab-badge { position: absolute; top: -6px; right: -6px; min-width: 24px; height: 24px; padding: 0 7px; border-radius: 99px; display: grid; place-items: center; background: linear-gradient(160deg, #FF2D55, var(--color-crimson)); border: 2px solid var(--color-base); color: #fff; font-family: var(--font-mono); font-size: .68rem; font-weight: 700 }
+
+@media (max-width: 900px) {
+  .msgr-shell { grid-template-columns: 1fr; width: calc(100vw - 10px); height: calc(100vh - 20px); border-radius: 16px }
+  .msgr-side { position: absolute; inset: 0; z-index: 4; transform: translateX(-100%); transition: transform .26s cubic-bezier(.16,1,.3,1); background: var(--color-base) }
+  .msgr-side.show { transform: none }
+  .msgr-shell.wide .msgr-side { display: none }
+  .msgr-bub { max-width: 88% }
+  .msgr-thread { padding: 12px }
+  .msgr-fab { right: 14px; padding: 13px } .msgr-fab-label { display: none }
+  .msgr-grid { grid-template-columns: 1fr }
+}
+@media (prefers-reduced-motion: reduce) { .msgr-fab-ring, .msgr-row.fresh, .msgr-typing i, .msgr-rec-dot { animation: none } }

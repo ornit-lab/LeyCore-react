@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0A0710;
+  --color-base: #100B16;
+  --color-panel: #17101F;
+  --color-raised: #1F1729;
+  --color-line: #2C2238;
+  --color-line-soft: #221A2D;
+
+  --color-text: #ECE6F2;
+  --color-muted: #A296B0;
+  --color-faint: #6E6480;
+
+  --color-plum: #6C3FA3;
+  --color-plum-hi: #8257BE;
+  --color-plum-deep: #4A2A73;
+  --color-rose: #B24C74;
+  --color-rose-hi: #C8628A;
+  --color-crimson: #93273A;
+  --color-crimson-hi: #B03A4C;
+  --color-brass: #C1913F;
+  --color-brass-hi: #D9A94F;
+  --color-ok: #3E8F6B;
+  --color-warn: #B5822E;
+  --color-info: #3C6E9F;
+
+  --font-display: "Unbounded", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+}
+
+@layer base {
+  * { border-color: var(--color-line); }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--color-ink);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  ::selection { background: var(--color-plum); color: #fff; }
+  :focus-visible { outline: 2px solid var(--color-plum-hi); outline-offset: 2px; }
+
+  ::-webkit-scrollbar { width: 11px; height: 11px; }
+  ::-webkit-scrollbar-track { background: #0D0913; }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--color-plum-deep), #2A1B3D);
+    border: 2px solid #0D0913;
+    border-radius: 99px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, var(--color-plum), var(--color-rose)); }
+  * { scrollbar-color: var(--color-plum-deep) #0D0913; scrollbar-width: thin; }
+}
+
+@layer components {
+  .surface {
+    background: linear-gradient(180deg, #1A1226 0%, var(--color-panel) 100%);
+    border: 1px solid var(--color-line);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .04), 0 18px 40px -28px rgb(0 0 0 / .9);
+  }
+  .glass {
+    background: color-mix(in oklab, var(--color-panel) 90%, transparent);
+    /* было blur(16px) saturate(115%) — самый дорогой слой при скролле; 6px визуально почти то же */
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid rgb(255 255 255 / .06);
+  }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+    font-family: var(--font-display); font-weight: 600; font-size: .8rem;
+    padding: .7rem 1.15rem; border-radius: var(--radius-md);
+    transition: transform .08s ease, filter .14s ease, box-shadow .14s ease;
+    cursor: pointer; user-select: none; white-space: nowrap;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary {
+    background: linear-gradient(180deg, var(--color-plum-hi), var(--color-plum));
+    border: 1px solid var(--color-plum-deep); color: #fff;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .18), inset 0 -1px 0 rgb(0 0 0 / .35), 0 2px 5px rgb(0 0 0 / .5);
+  }
+  .btn-primary:hover { filter: brightness(1.1); }
+  .btn-primary:active { box-shadow: inset 0 2px 6px rgb(0 0 0 / .55); }
+  .btn-ghost {
+    background: linear-gradient(180deg, var(--color-raised), #191223);
+    border: 1px solid var(--color-line); color: var(--color-text);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .05);
+  }
+  .btn-ghost:hover { border-color: var(--color-plum); color: #fff; }
+  .btn-brass {
+    background: linear-gradient(180deg, var(--color-brass-hi), var(--color-brass));
+    border: 1px solid #8A6524; color: #1A1206;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .3), 0 2px 5px rgb(0 0 0 / .5);
+  }
+  .btn-brass:hover { filter: brightness(1.08); }
+  .chip {
+    display: inline-flex; align-items: center; gap: .35rem;
+    font-family: var(--font-mono); font-size: .66rem; letter-spacing: .06em;
+    text-transform: uppercase; padding: .25rem .55rem; border-radius: 99px;
+    border: 1px solid var(--color-line); background: #150F1E; color: var(--color-muted);
+  }
+  .hair { height: 1px; background: linear-gradient(90deg, transparent, var(--color-line), transparent); }
+
+  .aurora {
+    position: fixed; inset: -20%; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(38% 42% at 18% 12%, rgb(108 63 163 / .40), transparent 62%),
+      radial-gradient(34% 38% at 82% 22%, rgb(178 76 116 / .30), transparent 64%),
+      radial-gradient(46% 46% at 62% 88%, rgb(147 39 58 / .26), transparent 66%),
+      radial-gradient(30% 30% at 8% 78%, rgb(60 110 159 / .18), transparent 68%);
+    /* filter: blur(30px) убран: радиальные градиенты и так мягкие, а полноэкранный blur
+       заставлял GPU перерисовывать слой каждый кадр. Плюс анимация замедлена 34s → 52s. */
+    animation: drift 52s ease-in-out infinite alternate;
+  }
+  .grain {
+    position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: .045;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+@keyframes drift {
+  0%   { transform: translate3d(0,0,0) scale(1); }
+  50%  { transform: translate3d(2.5%,-2%,0) scale(1.07); }
+  100% { transform: translate3d(-2%,2.5%,0) scale(1.03); }
+}
+@keyframes pulseDot {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .45; transform: scale(.82); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aurora { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+@utility aurora {
+  position: fixed; inset: -15%; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(42% 46% at 18% 12%, rgb(108 63 163 / .38), transparent 66%),
+    radial-gradient(38% 42% at 82% 22%, rgb(178 76 116 / .28), transparent 68%),
+    radial-gradient(50% 50% at 62% 88%, rgb(147 39 58 / .24), transparent 70%),
+    radial-gradient(34% 34% at 8% 78%, rgb(60 110 159 / .16), transparent 72%);
+  animation: drift 46s ease-in-out infinite alternate;
+}

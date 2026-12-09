@@ -1,0 +1,100 @@
+/* ============ ЛАМПА: АВАРИЙНОЕ МИГАНИЕ НА ПЕРВОМ ЗАХОДЕ ============ */
+.lamp-halo { width: 84px; height: 84px; }
+
+.lamp-btn.is-hint .lamp-bulb { animation: lampFlicker 3s linear infinite; }
+.lamp-btn.is-hint .lamp-halo { animation: lampHaloFlicker 3s linear infinite; }
+
+/* Один короткий срыв напряжения раз в 4 секунды */
+@keyframes lampFlicker {
+  0%   { background: radial-gradient(circle at 34% 30%, #3A3346, #1B1626); border-color: rgb(255 255 255 / .18); box-shadow: none; }
+  2%   { background: radial-gradient(circle at 36% 30%, #FFF6DC, #FFD37A 46%, #E09A2E); border-color: rgb(255 226 160 / .8); box-shadow: 0 0 20px rgb(255 205 110 / .85), 0 0 46px rgb(255 180 70 / .45); }
+  4%   { background: radial-gradient(circle at 34% 30%, #4A4050, #221B2E); border-color: rgb(255 255 255 / .2); box-shadow: 0 0 6px rgb(255 205 110 / .2); }
+  6.5% { background: radial-gradient(circle at 36% 30%, #FFF0CC, #FFC96A 46%, #D08E24); border-color: rgb(255 226 160 / .7); box-shadow: 0 0 16px rgb(255 205 110 / .6), 0 0 34px rgb(255 180 70 / .3); }
+  10%  { background: radial-gradient(circle at 34% 30%, #3A3346, #1B1626); border-color: rgb(255 255 255 / .18); box-shadow: none; }
+  100% { background: radial-gradient(circle at 34% 30%, #3A3346, #1B1626); border-color: rgb(255 255 255 / .18); box-shadow: none; }
+}
+@keyframes lampHaloFlicker {
+  0%, 100% { opacity: 0; }
+  2% { opacity: .95; }
+  4% { opacity: .15; }
+  6.5% { opacity: .7; }
+  10% { opacity: 0; }
+}
+
+.lamp-hint-chip {
+  position: absolute; top: 52px; left: 50%; transform: translateX(-50%);
+  white-space: nowrap; padding: 4px 9px; border-radius: 99px;
+  border: 1px solid color-mix(in oklab, var(--color-brass) 55%, transparent);
+  background: color-mix(in oklab, var(--color-ink) 90%, transparent);
+  color: var(--color-brass-hi);
+  font-family: var(--font-mono); font-size: .55rem; letter-spacing: .1em; text-transform: uppercase;
+  pointer-events: none;
+  animation: lampHintBob 2.6s ease-in-out infinite;
+}
+.lamp-hint-chip::before {
+  content: ""; position: absolute; top: -4px; left: 50%; margin-left: -3px;
+  width: 6px; height: 6px; rotate: 45deg;
+  background: color-mix(in oklab, var(--color-ink) 90%, transparent);
+  border-left: 1px solid color-mix(in oklab, var(--color-brass) 55%, transparent);
+  border-top: 1px solid color-mix(in oklab, var(--color-brass) 55%, transparent);
+}
+@keyframes lampHintBob {
+  0%, 100% { transform: translate(-50%, 0); opacity: .85; }
+  50% { transform: translate(-50%, 3px); opacity: 1; }
+}
+
+/* ============ ГЛОБАЛЬНАЯ ЭКОНОМИЯ CPU / GPU ============ */
+
+/* Вкладка в фоне — замораживаем вообще всю декоративную анимацию */
+html[data-hidden="true"] *,
+html[data-hidden="true"] *::before,
+html[data-hidden="true"] *::after {
+  animation-play-state: paused !important;
+}
+
+/* Мессенджер открыт — фоновые слои не тратят кадры */
+html[data-msgr="open"] .aurora,
+html[data-msgr="open"] .grim-ring,
+html[data-msgr="open"] .grim-book,
+html[data-msgr="open"] .lamp-hint-chip {
+  animation: none !important;
+}
+html[data-msgr="open"] .grain { opacity: .02; }
+
+/* Мессенджер закрывает страницу непрозрачным скримом — шапке больше незачем считать blur */
+html[data-msgr="open"] .glass {
+  backdrop-filter: none !important;
+  background: color-mix(in oklab, var(--color-panel) 96%, transparent);
+}
+html[data-msgr="open"] .msgr-fab-ring { animation: none !important; }
+
+/* ============ РЕЖИМ «LITE» (авто на слабом железе / prefers-reduced-motion / ?perf=lite) ============ */
+html[data-perf="lite"] .aurora { animation: none !important; }
+html[data-perf="lite"] .grain { display: none; }
+html[data-perf="lite"] .glass { backdrop-filter: none !important; background: var(--color-panel); }
+html[data-perf="lite"] .dish-mica,
+html[data-perf="lite"] .dish-art-glow,
+html[data-perf="lite"] .dish-holo,
+html[data-perf="lite"] .dish-sweep { display: none !important; }
+html[data-perf="lite"] .msgr-fab-ring,
+html[data-perf="lite"] .lamp-hint-chip,
+html[data-perf="lite"] .grim-ring,
+html[data-perf="lite"] .grim-book,
+html[data-perf="lite"] .lava-title,
+html[data-perf="lite"] .lava-icon::after,
+html[data-perf="lite"] .eq-bar { animation: none !important; }
+
+/* Уважение к системной настройке */
+@media (prefers-reduced-motion: reduce) {
+  .lamp-btn.is-hint .lamp-bulb,
+  .lamp-btn.is-hint .lamp-halo,
+  .lamp-hint-chip { animation: none !important; }
+  .lamp-btn.is-hint .lamp-bulb {
+    border-color: rgb(255 226 160 / .55);
+    box-shadow: 0 0 12px rgb(255 205 110 / .4);
+  }
+}
+
+@media (max-width: 768px) {
+  .lamp-hint-chip { font-size: .5rem; padding: 3px 7px; top: 46px; }
+}
