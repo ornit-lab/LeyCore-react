@@ -62,6 +62,30 @@ const Avatar = memo(function Avatar({ src, name = '?', size = 42, online, radius
   )
 })
 
+const BOBNIT_AVATAR = '/bobnit-msgr.webp'
+
+/* Только Бобнит: прозрачный webp вылезает за плашку — эффект 3D */
+const BobnitAvatar = memo(function BobnitAvatar({ size = 42 }) {
+  const [failed, setFailed] = useState(false)
+  return (
+    <span className="msgr-bobnit-av" style={{ width: size, height: size }}>
+      <span className="msgr-bobnit-plate" />
+      <span className="msgr-bobnit-glow" />
+      {failed ? (
+        <span className="msgr-bobnit-fb"><Bot size={Math.round(size * 0.44)} /></span>
+      ) : (
+        <img
+          src={BOBNIT_AVATAR}
+          alt="Бобнит"
+          loading="lazy"
+          decoding="async"
+          onError={() => setFailed(true)}
+        />
+      )}
+    </span>
+  )
+})
+
 /* ─────────── голосовое сообщение ─────────── */
 const VoiceBubble = memo(function VoiceBubble({ url, peaks, duration }) {
   const [playing, setPlaying] = useState(false)
@@ -353,8 +377,8 @@ function BobnitThread({ onMenu, find }) {
     <>
       <div className="msgr-thread" ref={box}>
         {!bobnit.length && (
-          <div className="msgr-empty">
-            <Bot size={30} className="mx-auto mb-3 text-brass-hi" />
+                 <div className="msgr-empty">
+            <div className="mx-auto mb-5 w-fit"><BobnitAvatar size={78} /></div>
             Бобнит на связи. Спроси про сайт, рецепты, аркаду или Терракор —<br />он отвечает через живую модель, без заготовок.
           </div>
         )}
@@ -657,8 +681,8 @@ function Panel() {
               {q && <button onClick={() => setQ('')} className="text-faint hover:text-text"><X size={13} /></button>}
             </div>
             <div className="msgr-list">
-              <button className={cn('msgr-item', isBot && 'on')} onClick={() => { useMessenger.getState().setActive('bobnit'); setShowSide(false) }}>
-                <span className="msgr-av" style={{ width: 42, height: 42, background: 'linear-gradient(150deg,var(--color-brass-hi),var(--color-crimson))' }}><Bot size={20} /></span>
+                         <button className={cn('msgr-item is-bobnit', isBot && 'on')} onClick={() => { useMessenger.getState().setActive('bobnit'); setShowSide(false) }}>
+                <BobnitAvatar size={42} />
                 <span className="min-w-0 flex-1">
                   <span className="msgr-nm block">Бобнит</span>
                   <span className="msgr-pv block">AI-надзиратель · всегда на связи</span>
@@ -702,8 +726,8 @@ function Panel() {
             {tab === 'chats' ? (
               <>
                 <button className="msgr-head-id" onClick={() => !isBot && chat?.peer && useMessenger.getState().setProfile(chat.peer.id)}>
-                  {isBot
-                    ? <span className="msgr-av" style={{ width: 38, height: 38, background: 'linear-gradient(150deg,var(--color-brass-hi),var(--color-crimson))' }}><Bot size={18} /></span>
+                                {isBot
+                    ? <BobnitAvatar size={38} />
                     : <Avatar src={chat?.avatar} name={chat?.title} size={38} online={chat?.peer?.is_online} />}
                   <span className="min-w-0">
                     <span className="block truncate font-display text-[.88rem] font-extrabold text-text">{isBot ? 'Бобнит' : chat?.title || 'Диалог'}</span>

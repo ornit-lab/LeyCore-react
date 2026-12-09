@@ -164,3 +164,83 @@
   .msgr-grid { grid-template-columns: 1fr }
 }
 @media (prefers-reduced-motion: reduce) { .msgr-fab-ring, .msgr-row.fresh, .msgr-typing i, .msgr-rec-dot { animation: none } }
+
+/* ═════════ БОБНИТ: ПРОЗРАЧНАЯ АВАТАРКА ВЫЛЕЗАЕТ ЗА РАМКУ ═════════ */
+.msgr-item.is-bobnit { padding-top: 13px; }
+
+.msgr-bobnit-av {
+  position: relative;
+  flex: none;
+  display: block;
+  overflow: visible;
+  perspective: 240px;
+}
+
+/* Плашка-подложка: остаётся строго в своих границах */
+.msgr-bobnit-plate {
+  position: absolute;
+  inset: 0;
+  border-radius: 13px;
+  background: linear-gradient(155deg, #2C1D42 0%, #1A1226 55%, #120C1B 100%);
+  border: 1px solid color-mix(in oklab, var(--color-brass) 42%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / .09),
+    inset 0 -7px 13px rgb(0 0 0 / .6),
+    0 4px 11px -5px rgb(0 0 0 / .85);
+}
+
+/* Тёплое свечение за спиной — добавляет глубины */
+.msgr-bobnit-glow {
+  position: absolute;
+  left: 10%; right: 10%; bottom: 8%;
+  height: 44%;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in oklab, var(--color-brass) 60%, transparent), transparent 70%);
+  filter: blur(6px);
+  opacity: .5;
+  pointer-events: none;
+}
+
+/* Сам персонаж: шире плашки и торчит вверх — выход за рамки */
+.msgr-bobnit-av img {
+  position: absolute;
+  left: 50%;
+  bottom: -1px;
+  width: 126%;
+  height: auto;
+  max-width: none;
+  transform: translateX(-50%);
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 3px 5px rgb(0 0 0 / .72));
+  transition: transform .3s cubic-bezier(.2, .9, .2, 1), filter .3s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* При наведении — приподнимается и наклоняется, как фигурка на полке */
+.msgr-item:hover .msgr-bobnit-av img,
+.msgr-head-id:hover .msgr-bobnit-av img,
+.msgr-empty:hover .msgr-bobnit-av img {
+  transform: translateX(-50%) translateY(-4px) scale(1.07) rotate(-2.2deg);
+  filter: drop-shadow(0 8px 12px rgb(0 0 0 / .8));
+}
+.msgr-item:hover .msgr-bobnit-glow,
+.msgr-head-id:hover .msgr-bobnit-glow { opacity: .78; }
+
+/* Резерв, если файла ещё нет */
+.msgr-bobnit-fb {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  color: var(--color-brass-hi);
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .msgr-bobnit-av img { transition: none; }
+  .msgr-item:hover .msgr-bobnit-av img,
+  .msgr-head-id:hover .msgr-bobnit-av img,
+  .msgr-empty:hover .msgr-bobnit-av img { transform: translateX(-50%); }
+}
