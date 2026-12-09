@@ -1,6 +1,8 @@
+import { asset } from '@/lib/asset'
+
 export const MASCOT_SRC = {
-  morning: '/bobnit_weather_morning.webp',
-  night: '/bobnit_weather_night.webp',
+  morning: asset('/bobnit_weather_morning.webp'),
+  night: asset('/bobnit_weather_night.webp'),
 }
 
 export const MASCOT_LABEL = {

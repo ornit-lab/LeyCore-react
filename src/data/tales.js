@@ -1,3 +1,5 @@
+import { asset } from '@/lib/asset'
+
 export const VAULT_KINDS = {
   tales:       { id: 'tales',       label: 'Сказки',       sub: 'Притчи и абсурд',   hex: '#8257BE' },
   aposteriori: { id: 'aposteriori', label: 'Апостериори',  sub: 'Опыт и осознание',  hex: '#C8628A' },
@@ -5,7 +7,7 @@ export const VAULT_KINDS = {
 
 export const TALES = [
   {
-    id: 'bare-dinosaur', kind: 'tales', banner: '/story1.webp',
+    id: 'bare-dinosaur', kind: 'tales', banner: asset('/story1.webp'),
     title: 'Апостериори голого динозавра', subtitle: 'Потуг изящества',
     genre: 'Палеонтологический абсурд',
     content: [
@@ -16,7 +18,7 @@ export const TALES = [
     decode: 'Аллегорическая притча о попытке проявить изящество без реального фундамента. Незрелая, незащищённая особь («лысый эквилибриум») пытается совершать акробатический эскапизм и уходить от угроз мира, но из-за отсутствия аутентичности и истинного Лэйкора мгновенно проваливает верификацию природы, превращаясь лишь в строительные нутриенты (белки и углеводы) для более сильных хищных систем.',
   },
   {
-    id: 'bioluminescence', kind: 'tales', banner: '/story2.webp',
+    id: 'bioluminescence', kind: 'tales', banner: asset('/story2.webp'),
     title: 'Биолюминесценция фотонной агломерации хрусталей', subtitle: 'Крах эволюции',
     genre: 'Квантовый апокалипсис',
     content: [
@@ -27,7 +29,7 @@ export const TALES = [
     decode: 'Здесь показан контраст между чистой, нетронутой магией природы и разрушительной природой человека. Пока волшебный мир дышал петрикором и жил в абсолютной гармонии, приход Человека с его бетоном и эгоизмом превратился в техногенный взрыв, истребляющий всё сакральное, тонкое и живое ради своих утилитарных целей.',
   },
   {
-    id: 'chimp-button', kind: 'tales', banner: '/story3.webp',
+    id: 'chimp-button', kind: 'tales', banner: asset('/story3.webp'),
     title: 'Шимпанзе с расстёгнутой пуговкой',
     genre: 'Сатирический дрилл', acrostic: 'ПУГОВКУ',
     content: [
@@ -42,7 +44,7 @@ export const TALES = [
     decode: 'Высмеивание того, как люди любят усложнять жизнь и давиться узкими рамками моды. Пока серая масса пытается втиснуться в чужие стандарты и рвёт свои джинсы, настоящий суверенный индивидуалист решает проблему в одно движение — он просто расстёгивает пуговку, забивает на условности и победоносно забирает свой уникальный стиль.',
   },
   {
-    id: 'serial-date', kind: 'tales', banner: '/story4.webp',
+    id: 'serial-date', kind: 'tales', banner: asset('/story4.webp'),
     title: 'Свидание с серийным убийцей',
     genre: 'Хоррор / чёрный юмор', acrostic: 'ВСТРЕЧА',
     content: [
@@ -57,7 +59,7 @@ export const TALES = [
     decode: 'Жёсткая сатира на беззаботную современную жизнь. Попытка скрыться от реальности в похмельном туалете не спасает героиню от внешних суровых угроз.',
   },
   {
-    id: 'stagnation-tracks', kind: 'tales', banner: '/story5.webp',
+    id: 'stagnation-tracks', kind: 'tales', banner: asset('/story5.webp'),
     title: 'Поэтапная стагнация следов девицы',
     genre: 'Триллер / мистика', acrostic: 'ТУПИК',
     content: [
@@ -70,7 +72,7 @@ export const TALES = [
     decode: 'Кто строит себя за счёт чужой силы, тот однажды превращает собственную жизнь в тупик.',
   },
   {
-    id: 'erased-brother', kind: 'tales', banner: '/story6.webp',
+    id: 'erased-brother', kind: 'tales', banner: asset('/story6.webp'),
     title: 'Стирание несуществующего брата',
     genre: 'Психологический хоррор', acrostic: 'СЛИТОК',
     content: [
@@ -84,7 +86,7 @@ export const TALES = [
     decode: 'Глубокая деконструкция самоидентификации после травмы. Сбой нейронных связей отключил фильтры восприятия, заставив героя принять за «брата» проекцию своих подавленных страхов.',
   },
   {
-    id: 'losing-fear', kind: 'tales', banner: '/story7.webp',
+    id: 'losing-fear', kind: 'tales', banner: asset('/story7.webp'),
     title: 'Теряющийся страх смерти',
     genre: 'Сюрреалистический абсурд', acrostic: 'ПЛЁНКА',
     content: [
@@ -98,7 +100,7 @@ export const TALES = [
     decode: 'Экзистенциальный гротеск нищеты и угасания старого поколения.',
   },
   {
-    id: 'tired-toys', kind: 'tales', banner: '/story8.webp',
+    id: 'tired-toys', kind: 'tales', banner: asset('/story8.webp'),
     title: 'Спят усталые игрушки',
     genre: 'Бытовой слэшер', acrostic: 'КРОШКА',
     content: [
@@ -112,7 +114,7 @@ export const TALES = [
     decode: 'Реальность не жалеет тех, кто слишком долго верит в детские иллюзии и колыбельные.',
   },
   {
-    id: 'arachnid-spores', kind: 'tales', banner: '/story9.webp',
+    id: 'arachnid-spores', kind: 'tales', banner: asset('/story9.webp'),
     title: 'Споры арахнида в ядре хрупкого прототипа',
     genre: 'Кошмарный биопанк', acrostic: 'МЕЧТА',
     content: [
@@ -125,7 +127,7 @@ export const TALES = [
     decode: 'Не пытайся найти глубокий смысл там, где мир просто решил сожрать сам себя изнутри.',
   },
   {
-    id: 'luxury-death', kind: 'tales', banner: '/story10.webp',
+    id: 'luxury-death', kind: 'tales', banner: asset('/story10.webp'),
     title: 'Роскошная смерть озарённого нищеброда',
     genre: 'Трагикомедия / абсурд', acrostic: 'ГРУСТЬ',
     content: [
@@ -140,7 +142,7 @@ export const TALES = [
     decode: 'Здесь показана вся фальшь системного мира и опасность иллюзорных соблазнов. Пока герой искренне кайфовал от простых апельсинов и жил «здесь и сейчас» в своём дзен-одиночестве, он был по-настоящему счастлив. Но стоит наивно поверить фальшивым обещаниям и погнаться за лёгкими бабками — как матрица тебя жёстко ломает, кидает на фантики банка приколов и натравливает собак.',
   },
   {
-    id: 'skinny-santa', kind: 'tales', banner: '/story11.webp',
+    id: 'skinny-santa', kind: 'tales', banner: asset('/story11.webp'),
     title: 'Голод тощего Деда Мороза',
     genre: 'Молодёжный постмодерн',
     content: [
@@ -154,7 +156,7 @@ export const TALES = [
     decode: 'Здесь высмеяны розовые праздничные стереотипы через призму современного сленгового абсурда. Здесь показано тотальное выгорание творца в информационном шуме: когда вокруг остался лишь фальшивый хайп, токсичные требования и заскриптованные дети, Дед Мороз сбрасывает маску милого добряка, забивает на правила и выбирает жёсткое суверенное выживание.',
   },
   {
-    id: 'matrix-potato', kind: 'tales', banner: '/story16.webp',
+    id: 'matrix-potato', kind: 'tales', banner: asset('/story16.webp'),
     title: 'Картошка матрицы', subtitle: 'Армагеддон',
     genre: 'Бытовой абсурд',
     content: [
@@ -167,7 +169,7 @@ export const TALES = [
   },
 
   {
-    id: 'storm-splicing', kind: 'aposteriori', banner: '/story12.webp',
+    id: 'storm-splicing', kind: 'aposteriori', banner: asset('/story12.webp'),
     title: 'Грозовой сплайсинг', subtitle: 'Мезенхима заряженной крови дородной размазни',
     genre: 'Космогонический гротеск', flag: 'Апостериори спокойствия',
     content: [
@@ -177,7 +179,7 @@ export const TALES = [
     decode: 'Угар над серьёзностью мира и показ того, что все катаклизмы и информационный шум вокруг — это просто бытовой хаос высших сил. Пока обыватели паникуют и разваливаются от любого трэша, Творец с Лэйкором не парится: он смотрит на этот меметичный цирк с ухмылкой и лепит из него свой личный стиль, изящество и абсолютную независимость.',
   },
   {
-    id: 'metanoia-womb', kind: 'aposteriori', banner: '/story13.webp',
+    id: 'metanoia-womb', kind: 'aposteriori', banner: asset('/story13.webp'),
     title: 'Метанойя рассечённого чрева в оскале тьмы',
     genre: 'Трансгрессивный боди-хоррор', flag: 'Апостериори осознания себя',
     content: [
@@ -188,7 +190,7 @@ export const TALES = [
     decode: 'Обретение суверенности через радикальное самоопределение. Герой в метафорическом чреве отказывается от фальшивой материнской матрицы («яда матери»).',
   },
   {
-    id: 'phagocytosis-rage', kind: 'aposteriori', banner: '/story14.webp',
+    id: 'phagocytosis-rage', kind: 'aposteriori', banner: asset('/story14.webp'),
     title: 'Фагоцитоз лиминальной ярости обвисшей морщины толстячка',
     genre: 'Деконструкция самообраза', flag: 'Физическая аскеза',
     content: [
@@ -200,7 +202,7 @@ export const TALES = [
     decode: 'Путь преодоления личной деградации через суровую физическую и ментальную аскезу.',
   },
   {
-    id: 'aplasia-borborigm', kind: 'aposteriori', banner: '/story15.webp',
+    id: 'aplasia-borborigm', kind: 'aposteriori', banner: asset('/story15.webp'),
     title: 'Аплазия борборигмы', subtitle: 'Пустошь скромной жижки',
     genre: 'Гастрономический абсурд', flag: 'Апостериори понимания',
     content: [
@@ -211,7 +213,7 @@ export const TALES = [
     decode: 'Апостериори о цене личного эксперимента и тотальной перезагрузке системы. Метафора создания шедевра из подручной грязи и хаоса: когда ты сам завариваешь ядовитый кулинарный замес, ты обязан выпить его до дна. Итоговый гастрономический парез и лёжка на интоксикационном пляже — это не поражение, а жёсткий катарсис плоти. Аплазия борборигмы (прекращение урчания) достигается через полный пищевой отвал, даруя бытовому демиургу абсолютный тихий покой после пережитого шторма.',
   },
   {
-    id: 'from-the-depths', kind: 'aposteriori', banner: '/story17.webp',
+    id: 'from-the-depths', kind: 'aposteriori', banner: asset('/story17.webp'),
     title: 'Вылезший из недр', subtitle: 'В лес по дрова',
     genre: 'Бытовой юмор', flag: 'Апостериори отчаяния',
     content: [
@@ -225,7 +227,7 @@ export const TALES = [
     decode: 'Апостериори о том, как даже после самого большого шторма нельзя не ожидать ещё одного такого же.',
   },
   {
-    id: 'paleolith-emperor', kind: 'aposteriori', banner: '/story18.webp',
+    id: 'paleolith-emperor', kind: 'aposteriori', banner: asset('/story18.webp'),
     title: 'Император палеолита',
     genre: 'Философский сюрреализм', flag: 'Апостериори осознания', acrostic: 'ЛЮБОВЬ',
     content: [

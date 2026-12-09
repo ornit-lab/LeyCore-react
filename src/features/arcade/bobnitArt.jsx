@@ -1,23 +1,24 @@
 import { useEffect, useState } from 'react'
+import { asset } from '@/lib/asset'
 
 /* ТВОИ КАРТИНКИ. Клади в public/ ровно с этими именами. */
 export const CLICKER_SRC = [
-  '/bobnit_stage0.webp',
-  '/bobnit_stage1.webp',
-  '/bobnit_stage2.webp',
-  '/bobnit_stage3.webp',
-  '/bobnit_stage4.webp',
-  '/bobnit_stage5.webp',
-  '/bobnit_stage6.webp',
+  asset('/bobnit_stage0.webp'),
+  asset('/bobnit_stage1.webp'),
+  asset('/bobnit_stage2.webp'),
+  asset('/bobnit_stage3.webp'),
+  asset('/bobnit_stage4.webp'),
+  asset('/bobnit_stage5.webp'),
+  asset('/bobnit_stage6.webp'),
 ]
 
 export const MGB_SRC = {
-  hungry: '/bobnit_hungry.png',
-  scheming: '/bobnit_scheming.png',
-  sleep: '/bobnit_sleep.png',
-  angry: '/bobnit_angry.png',
-  sad: '/bobnit_sad.png',
-  thanos: '/bobnit_casino.png',
+  hungry: asset('/bobnit_hungry.png'),
+  scheming: asset('/bobnit_scheming.png'),
+  sleep: asset('/bobnit_sleep.png'),
+  angry: asset('/bobnit_angry.png'),
+  sad: asset('/bobnit_sad.png'),
+  thanos: asset('/bobnit_casino.png'),
 }
 
 export const MGB_FALLBACK_STAGE = { hungry: 0, scheming: 3, sleep: 3, angry: 4, sad: 1, thanos: 4 }

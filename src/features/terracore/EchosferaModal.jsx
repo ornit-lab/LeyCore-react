@@ -8,6 +8,7 @@ import { useTerraCore } from '@/store/useTerraCore'
 import { sfx } from '@/lib/utils'
 import { sfxArcade } from '@/lib/arcadeAudio'
 import { createLoop, capDPR, isMobile } from '@/lib/perf'
+import { asset } from '@/lib/asset'
 import Portal from '@/components/Portal'
 
 const CAT_ICON = { green: Leaf, purple: Star, black: Skull }
@@ -190,7 +191,7 @@ export default function EchosferaModal({ onClose }) {
           </div>
 
           <aside className="echo-side">
-            <img className="echo-walk" src="/bobnit-progulka.webp" alt="Бобнит на прогулке"
+            <img className="echo-walk" src={asset('/bobnit-progulka.webp')} alt="Бобнит на прогулке"
               onError={(e) => { e.currentTarget.style.display = 'none' }} />
 
             <button onClick={search} disabled={searching}

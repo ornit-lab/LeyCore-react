@@ -14,6 +14,7 @@ import { useDictionary } from '@/store/useDictionary'
 import { useLeycore } from '@/store/useLeycore'
 import { Button, Card, Chip, SectionHead, Ring } from '@/components/ui'
 import { cn, sfx } from '@/lib/utils'
+import { asset } from '@/lib/asset'
 
 const CAT_ICON = { philosophy: Sparkles, biology: Atom, physics: Orbit, cyber: Network }
 const ACCENT = {
@@ -59,7 +60,7 @@ function bannerArt() {
 }
 
 function Banner({ onExamples }) {
-  const [src, setSrc] = useState('/dict_1.webp')
+  const [src, setSrc] = useState(asset('/dict_1.webp'))
   return (
     <Card className="mb-6 overflow-hidden">
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_1.1fr]">

@@ -9,13 +9,14 @@ import {
 } from '@/data/weatherMascots'
 import { sfx } from '@/lib/utils'
 import './weather.css'
+import { asset } from '@/lib/asset'
 
 const SRC = {
-  snow: '/bobnit_weather_winter.webp',
-  rain: '/bobnit_weather_rain.webp',
-  summer: '/bobnit_weather_summer.webp',
-  autumn: '/bobnit_weather_autumn.webp',
-  spring: '/bobnit_weather_spring.webp',
+  snow: asset('/bobnit_weather_winter.webp'),
+  rain: asset('/bobnit_weather_rain.webp'),
+  summer: asset('/bobnit_weather_summer.webp'),
+  autumn: asset('/bobnit_weather_autumn.webp'),
+  spring: asset('/bobnit_weather_spring.webp'),
   ...MASCOT_SRC,
 }
 const STAGE = { snow: 3, rain: 1, summer: 2, autumn: 3, spring: 1, morning: 2, night: 3 }

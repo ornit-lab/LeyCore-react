@@ -1,19 +1,21 @@
+import { asset } from '@/lib/asset'
+
 /* ТВОИ КАРТИНКИ. Клади png в public/mgb/ ровно с этими именами.
    Стиль: мультяшный, прозрачный фон, 256×256 или 512×512, предмет по центру (~85% кадра).
    Пока файла нет — рисуется процедурный SVG-резерв, игра не ломается. */
 export const MGB_ITEM_SRC = {
-  patty:    '/mgb/patty.png',
-  cabbage:  '/mgb/cabbage.png',
-  cucumber: '/mgb/cucumber.png',
-  sauce:    '/mgb/sauce.png',
-  trash:    '/mgb/trash.png',
-  sock:     '/mgb/sock.png',
-  boot:     '/mgb/boot.png',
-  hand:     '/mgb/hand.png',
+  patty:    asset('/mgb/patty.png'),
+  cabbage:  asset('/mgb/cabbage.png'),
+  cucumber: asset('/mgb/cucumber.png'),
+  sauce:    asset('/mgb/sauce.png'),
+  trash:    asset('/mgb/trash.png'),
+  sock:     asset('/mgb/sock.png'),
+  boot:     asset('/mgb/boot.png'),
+  hand:     asset('/mgb/hand.png'),
 }
 
 /* Бургер в центре арены (цель сборки) */
-export const MGB_BURGER_SRC = '/mgb/burger.png'
+export const MGB_BURGER_SRC = asset('/mgb/burger.png')
 
 const HEAD = 'xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60" width="60" height="60"'
 

@@ -19,6 +19,7 @@ import EchosferaModal from './EchosferaModal'
 import './terracore.css'
 import { createLoop, capDPR, isMobile } from '@/lib/perf'
 import Portal from '@/components/Portal'
+import { asset } from '@/lib/asset'
 function Leaves() {
   const ref = useRef(null)
   useEffect(() => {
@@ -86,8 +87,8 @@ function Flask({ percent, size = '', tone = '', label, value, children }) {
 }
 
 function CharImg({ happy }) {
-  const [src, setSrc] = useState(happy ? '/colbi2.webp' : '/colbi1.webp')
-  useEffect(() => setSrc(happy ? '/colbi2.webp' : '/colbi1.webp'), [happy])
+  const [src, setSrc] = useState(happy ? asset('/colbi2.webp') : asset('/colbi1.webp'))
+  useEffect(() => setSrc(happy ? asset('/colbi2.webp') : asset('/colbi1.webp')), [happy])
   const fb = 'data:image/svg+xml;utf8,' + encodeURIComponent(
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="20" fill="#1F1729"/><circle cx="64" cy="52" r="30" fill="${happy ? '#C1913F' : '#4A4252'}"/><circle cx="53" cy="47" r="4" fill="#0A0710"/><circle cx="75" cy="47" r="4" fill="#0A0710"/><path d="${happy ? 'M50 62q14 12 28 0' : 'M50 66q14 -10 28 0'}" stroke="#0A0710" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="40" y="90" width="48" height="22" rx="8" fill="${happy ? '#8257BE' : '#2C2238'}"/></svg>`
   )
@@ -112,7 +113,7 @@ function DistrictsTab({ onPano }) {
 
   return (
     <div>
-      <img className="tc-banner" src="/gorod.webp" alt="Карта районов"
+      <img className="tc-banner" src={asset('/gorod.webp')} alt="Карта районов"
         onError={(e) => { e.currentTarget.style.display = 'none' }} />
       <div className="tc-dist-grid">
         {TC_DISTRICTS.map((d) => {
@@ -173,7 +174,7 @@ function DistrictsTab({ onPano }) {
                             <span className="tc-spot-check">{done ? '✓' : '+'}</span>{s}
                           </button>
                           <button className="tc-spot-pano" title="360° панорама"
-                            onClick={() => onPano(`/pano-${district.id}-${i + 1}.webp`, `${district.name} — ${s}`)}>
+                            onClick={() => onPano(asset(`/pano-${district.id}-${i + 1}.webp`), `${district.name} — ${s}`)}>
                             <Globe size={14} />
                           </button>
                         </div>
@@ -208,7 +209,7 @@ function TruthTab() {
 
   return (
     <div>
-      <img className="tc-banner" src="/pp.webp" alt="Правда или правда" onError={(e) => { e.currentTarget.style.display = 'none' }} />
+      <img className="tc-banner" src={asset('/pp.webp')} alt="Правда или правда" onError={(e) => { e.currentTarget.style.display = 'none' }} />
       <div className="surface mb-4 flex flex-wrap items-center gap-3 rounded-lg p-3">
         <div className="flex min-w-[180px] flex-1 items-center gap-2 rounded-md border border-line bg-ink/50 px-3">
           <Search size={15} className="shrink-0 text-faint" />
@@ -310,7 +311,7 @@ function RouletteTab() {
   if (stage === 'start') {
     return (
       <div className="text-center">
-        <img className="tc-banner" src="/transport.webp" alt="Рандомайзер" onError={(e) => { e.currentTarget.style.display = 'none' }} />
+        <img className="tc-banner" src={asset('/transport.webp')} alt="Рандомайзер" onError={(e) => { e.currentTarget.style.display = 'none' }} />
         <p className="mx-auto mb-5 max-w-lg text-[.88rem] leading-relaxed text-muted">
           Город сам выбирает маршрут. Крути два барабана, садись на выпавший транспорт,
           выходи через выпавшее число остановок — и возвращайся домой пешком, без навигатора.

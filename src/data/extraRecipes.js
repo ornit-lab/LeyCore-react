@@ -1,7 +1,9 @@
+import { asset } from '@/lib/asset'
+
 export const EXTRA_RECIPES = {
   'spicy-titanic': {
     id: 'spicy-titanic', category: 'heavy', title: 'Пряный титаник', secret: true,
-    image: '/spicy-titanic.png', storyImage: '/spicy-titanic-story.png', kcal: 1650, protein: 95, time: 35,
+    image: asset('/spicy-titanic.png'), storyImage: asset('/spicy-titanic-story.png'), kcal: 1650, protein: 95, time: 35,
     composition: 'Фарш говяжий (350 г), картофельное пюре, сливки 20%, сыр, жареный лук.',
     cooking: 'Жарим фарш с луком до глубокой корочки. Смешиваем с горячим пюре и сливками, засыпаем сыром и доводим под крышкой до однородной лавы.',
     laykor: 'Тягучая горячая лава из фарша и сыра. Желудок испытывает тектонический сдвиг плит.',
@@ -10,7 +12,7 @@ export const EXTRA_RECIPES = {
   },
   'oil-burst': {
     id: 'oil-burst', category: 'heavy', title: 'Взрыв нефтепровода', secret: true,
-    image: '/oil-burst.png', storyImage: '/oil-burst-story.png', kcal: 1480, protein: 88, time: 30,
+    image: asset('/oil-burst.png'), storyImage: asset('/oil-burst-story.png'), kcal: 1480, protein: 88, time: 30,
     composition: 'Спагетти (250 г), бекон (100 г), печень (200 г), терияки, Гауда.',
     cooking: 'Обжариваем печень с беконом, вливаем терияки и увариваем до чёрного глянца. Смешиваем со спагетти и засыпаем Гаудой.',
     laykor: 'Смолистый, чернеющий соус, заливающий пищевод вязким нефтяным соком.',
@@ -19,7 +21,7 @@ export const EXTRA_RECIPES = {
   },
   'fog-mist': {
     id: 'fog-mist', category: 'cloud', title: 'Туман поноса', secret: true,
-    image: '/fog-mist.png', storyImage: '/fog-mist-story.png', kcal: 510, protein: 48, time: 25,
+    image: asset('/fog-mist.png'), storyImage: asset('/fog-mist-story.png'), kcal: 510, protein: 48, time: 25,
     composition: 'Индейка (200 г), кабачок, цветная капуста, греческий йогурт.',
     cooking: 'Тушим индейку с кабачком и цветной капустой в греческом йогурте 15 минут на малом огне до нежного мусса.',
     laykor: 'Легчайший диетический мусс, восстанавливающий клетки печени.',
@@ -28,7 +30,7 @@ export const EXTRA_RECIPES = {
   },
   'bird-sky': {
     id: 'bird-sky', category: 'cloud', title: 'Поднебесье пернатых', secret: true,
-    image: '/bird-sky.png', storyImage: '/bird-sky-story.png', kcal: 590, protein: 52, time: 25,
+    image: asset('/bird-sky.png'), storyImage: asset('/bird-sky-story.png'), kcal: 590, protein: 52, time: 25,
     composition: 'Белки яичные (5 шт), шпинат (100 г), творог 0%, огурец.',
     cooking: 'Взбиваем белки со шпинатом и творогом до зелёной пены, запекаем воздушный омлет 18 минут при 170 °C.',
     laykor: 'Изумрудная протеиновая пена без грамма лишнего жира.',
@@ -37,7 +39,7 @@ export const EXTRA_RECIPES = {
   },
   'choco-laugh': {
     id: 'choco-laugh', category: 'dessert', title: 'Смех шоколадки', secret: true,
-    image: '/choco-laugh.png', storyImage: '/choco-laugh-story.png', kcal: 1120, protein: 65, time: 15,
+    image: asset('/choco-laugh.png'), storyImage: asset('/choco-laugh-story.png'), kcal: 1120, protein: 65, time: 15,
     composition: 'Творог 5% (250 г), какао, банан (2 шт), арахисовая паста, мёд.',
     cooking: 'Взбиваем всё в блендере в однородный шоколадный крем и охлаждаем 20 минут до плотности нуги.',
     laykor: 'Густая нуга, наглухо склеивающая зубы и отправляющая рецепторы в космос.',
@@ -46,7 +48,7 @@ export const EXTRA_RECIPES = {
   },
   'cannibal-gravy': {
     id: 'cannibal-gravy', category: 'heavy', title: 'Подлива каннибала', shop: true,
-    image: '/cannibal-gravy.png', storyImage: '/cannibal-gravy-story.png', kcal: 1950, protein: 110, time: 45,
+    image: asset('/cannibal-gravy.png'), storyImage: asset('/cannibal-gravy-story.png'), kcal: 1950, protein: 110, time: 45,
     composition: 'Говяжий фарш/стейки (400 г), картофельный гратен, сливки 30%, сыр Чеддер (200 г), чеснок, перец чили.',
     cooking: 'Жарим мясо на раскалённом огне до глубокой корочки. В сотейнике плавим чеддер со сливками и чили. Заливаем золотистый картофель этим венозным соусом и запекаем до обугливания краёв.',
     laykor: 'Тяжёлая тектоническая сцепка белков и тугого жира. Каждая ложка оседает в желудке чугунным якорем древнего монстра.',
@@ -55,7 +57,7 @@ export const EXTRA_RECIPES = {
   },
   'gladiator-dinner': {
     id: 'gladiator-dinner', category: 'heavy', title: 'Ужин гладиатора', shop: true,
-    image: '/gladiator-dinner.png', storyImage: '/gladiator-dinner-story.png', kcal: 2100, protein: 130, time: 35,
+    image: asset('/gladiator-dinner.png'), storyImage: asset('/gladiator-dinner-story.png'), kcal: 2100, protein: 130, time: 35,
     composition: 'Куриные бёдра без кости (400 г), макароны перья (300 г), бекон (100 г), яичные желтки (3 шт), Пармезан (150 г).',
     cooking: 'Обжариваем бекон и курицу до калёного хруста. Варим пасту, замешиваем густой соус из желтков и пармезана. Собираем монолит в глубокой чаше.',
     laykor: 'Римский катарсис для мышц. Густой сливочно-желтковый туман обволакивает пищевод, даруя чистый анаболический парез.',
@@ -64,7 +66,7 @@ export const EXTRA_RECIPES = {
   },
   'ambrosia-pump': {
     id: 'ambrosia-pump', category: 'cloud', title: 'Амброзия пампа', shop: true,
-    image: '/ambrosia-pump.png', storyImage: '/ambrosia-pump-story.png', kcal: 850, protein: 75, time: 12,
+    image: asset('/ambrosia-pump.png'), storyImage: asset('/ambrosia-pump-story.png'), kcal: 850, protein: 75, time: 12,
     composition: 'Творог обезжиренный (300 г), протеин изолят (40 г), ягоды черники (100 г), миндальное молоко, семена чиа.',
     cooking: 'Взбиваем творог с изолятом и холодным немолоком до состояния воздушного зефира. Посыпаем ягодами и семенами чиа.',
     laykor: 'Нектар высших сфер. Пролетает сквозь гортань молниеносным облаком, восстанавливая нейронные фильтры без тяжести.',
@@ -73,7 +75,7 @@ export const EXTRA_RECIPES = {
   },
   'vegan-tears': {
     id: 'vegan-tears', category: 'cloud', title: 'Плач вегана', shop: true,
-    image: '/vegan-tears.png', storyImage: '/vegan-tears-story.png', kcal: 740, protein: 65, time: 20,
+    image: asset('/vegan-tears.png'), storyImage: asset('/vegan-tears-story.png'), kcal: 740, protein: 65, time: 20,
     composition: 'Филе индейки (300 г), брокколи (150 г), стручковая фасоль, соевый соус, сок лайма, кунжут.',
     cooking: 'Обжариваем индейку на мощном огне 4 минуты. Закидываем зелёные овощи, сбрызгиваем соком лайма и соусом терияки.',
     laykor: 'Чистый кислородный замес. Сочное зелёное безумие, обогащающее кровь и дарующее лёгкий суверенный полёт.',
@@ -82,7 +84,7 @@ export const EXTRA_RECIPES = {
   },
   'vasilich-secret': {
     id: 'vasilich-secret', category: 'dessert', title: 'Секрет Василича', shop: true,
-    image: '/vasilich-secret.png', storyImage: '/vasilich-secret-story.png', kcal: 1300, protein: 60, time: 15,
+    image: asset('/vasilich-secret.png'), storyImage: asset('/vasilich-secret-story.png'), kcal: 1300, protein: 60, time: 15,
     composition: 'Овсяная мука (100 г), какао (30 г), яйца (2 шт), мягкий творог (200 г), арахисовое масло, мёд (3 ст. л.).',
     cooking: 'Выпекаем пышный шоколадный корж в микроволновке за 4 минуты. Разрезаем на слои, промазываем творогом с мёдом и запечатываем арахисовой глазурью.',
     laykor: 'Шоколадно-арахисовый коллапс. Вязкий дофаминовый удар, наглухо склеивающий усталость и дарующий титанический прилив эндорфинов.',
@@ -91,7 +93,7 @@ export const EXTRA_RECIPES = {
   },
   'grandpa-tumor': {
     id: 'grandpa-tumor', category: 'heavy', title: 'Опухоль деда', pass: true,
-    image: '/grandpa-tumor.png', storyImage: '/grandpa-tumor-story.png', kcal: 2100, protein: 130, time: 90,
+    image: asset('/grandpa-tumor.png'), storyImage: asset('/grandpa-tumor-story.png'), kcal: 2100, protein: 130, time: 90,
     composition: 'Свиная рулька (500 г), 4 вида сыра (моцарелла, гауда, сулугуни, дор блю), домашний майонез с чесноком, сливочное масло (100 г), гигантский брецель.',
     cooking: 'Развариваем рульку в бульоне из специй до состояния нитей. Заталкиваем мясо в надрезанный брецель, засыпаем килограммом сырного микса и заливаем вытопленным чесночным маслом. Запекаем при 220 °C до дымящейся пузырящейся корки.',
     laykor: 'Коллагеново-жировая инъекция прямо в синапсы мозга. Взрыв вкусовых рецепторов, после которого реальность кажется слишком пресной.',
@@ -100,7 +102,7 @@ export const EXTRA_RECIPES = {
   },
   'fat-wizard': {
     id: 'fat-wizard', category: 'heavy', title: 'Толстый колдун', pass: true,
-    image: '/fat-wizard.png', storyImage: '/fat-wizard-story.png', kcal: 2650, protein: 165, time: 50,
+    image: asset('/fat-wizard.png'), storyImage: asset('/fat-wizard-story.png'), kcal: 2650, protein: 165, time: 50,
     composition: 'Тройная котлета из мраморной говядины (600 г), хрустящий бекон (12 полосок), карамелизованный лук в тёмном пиве, двойной арахисовый соус, плавленый чеддер.',
     cooking: 'Жарим котлеты на шкворчащем жире до сочной средней прожарки. Обжариваем бекон до хруста. Собираем монолит: булка, арахисовое масло, котлета, сыр, бекон, лук — повторить трижды. Протыкаем штыком и поливаем горячим сырным соусом.',
     laykor: 'Плотность белкового заряда превышает все допустимые нормы экосистемы. Мгновенное заземление нервной системы и сладкий анабиоз.',
@@ -109,7 +111,7 @@ export const EXTRA_RECIPES = {
   },
   'dino-snot': {
     id: 'dino-snot', category: 'cloud', title: 'Сопли динозавра', secret: true,
-    image: '/dino-snot.png', storyImage: '/dino-snot-story.png', kcal: 1800, protein: 120, time: 140,
+    image: asset('/dino-snot.png'), storyImage: asset('/dino-snot-story.png'), kcal: 1800, protein: 120, time: 140,
     composition: 'Куриная грудка (500 г), плавленый сыр (200 г), шпинат (150 г), сливки 20% (200 мл), желатин пищевой (15 г), чеснок, специи.',
     cooking: 'Отвариваем грудку и разбираем на волокна. В сотейнике разогреваем сливки, всыпаем плавленый сыр и шпинат до вязкой тягучести. Добавляем разведённый желатин, чеснок и специи, засыпаем волокна курицы и отправляем в холодильник на 2 часа до желеобразного состояния.',
     laykor: 'Пульсирующая зелёная масса, свисающая с ложки. Мощный сливочно-чесночный удар, обволакивающий пищевод плотным слоем белкового анабиоза.',

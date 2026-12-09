@@ -15,6 +15,7 @@ import { useLeycore } from '@/store/useLeycore'
 import { Button, Card, Chip, SectionHead } from '@/components/ui'
 import { cn, sfx } from '@/lib/utils'
 import { reducedMotion } from '@/lib/perf'
+import { asset } from '@/lib/asset'
 import Portal from '@/components/Portal'
 import DishCard from './DishCard'
 import './menu.css'
@@ -181,7 +182,7 @@ function Banner({ onOpen }) {
               poster={poster}
               onError={() => setVideoOk(false)}
             >
-              <source src="/vasilich_cooking.mp4" type="video/mp4" />
+              <source src={asset('/vasilich_cooking.mp4')} type="video/mp4" />
             </video>
           ) : (
             <img src={poster} alt="Василич" className="absolute inset-0 size-full object-cover" loading="lazy" decoding="async" />

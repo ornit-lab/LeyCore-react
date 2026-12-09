@@ -4,8 +4,10 @@ import tailwindcss from '@tailwindcss/vite'
 import path from 'node:path'
 
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   plugins: [react(), tailwindcss()],
-  base: '/LeyCore-react/',
+  // GitHub Pages отдаёт проект из подпапки /LeyCore-react/,
+  // в dev удобнее открывать http://localhost:5173/ без префикса.
+  base: mode === 'production' ? '/LeyCore-react/' : '/',
   resolve: { alias: { '@': path.resolve(import.meta.dirname, './src') } },
-})
+}))

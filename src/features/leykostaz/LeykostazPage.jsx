@@ -121,7 +121,7 @@ export default function LeykostazPage() {
       id: `track-${t.id}`, kind: 'track', title: t.title,
       meta: `${MOODS[t.cat].label} · ${t.duration}`,
       excerpt: t.note,
-      body: `${t.note}\n\nНастроение: ${MOODS[t.cat].label}\nДлительность: ${t.duration}\nФайл: ${t.file.slice(1)}`,
+      body: `${t.note}\n\nНастроение: ${MOODS[t.cat].label}\nДлительность: ${t.duration}\nФайл: ${t.file.split('/').pop()}`,
       at: Date.now(),
     })
   }
@@ -206,7 +206,7 @@ export default function LeykostazPage() {
                   <div className="mt-3 flex items-start gap-2 rounded-md border border-crimson/50 bg-crimson/12 p-3 text-[.76rem] leading-snug text-crimson-hi">
                     <AlertTriangle size={14} className="mt-0.5 shrink-0" />
                     <span>
-                      {st.error}. Положи <b className="font-mono">{current?.file.slice(1)}</b> в папку <b className="font-mono">public/</b> — имя файла менять нельзя.
+                      {st.error}. Положи <b className="font-mono">{current?.file.split('/').pop()}</b> в папку <b className="font-mono">public/</b> — имя файла менять нельзя.
                     </span>
                   </div>
                 )}
