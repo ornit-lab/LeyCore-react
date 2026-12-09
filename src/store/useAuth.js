@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { supabase } from '@/lib/supabase'
 import { getProfile, createProfile, patchProfile, nicknameTaken, setPresence } from '@/lib/socialApi'
+import { flushSync } from '@/lib/progressSync'
 
 let booted = false
 let presenceTimer = null
@@ -106,6 +107,7 @@ export const useAuth = create((set, get) => ({
     const uid = get().user?.id
     if (uid) await setPresence(uid, false)
     clearInterval(presenceTimer)
+    try { await flushSync(() => get().profile) } catch { /* офлайн — не блокируем выход */ }
     await supabase.auth.signOut()
     set({ status: 'anon', session: null, user: null, profile: null, gateOpen: true, gateMode: 'login' })
   },

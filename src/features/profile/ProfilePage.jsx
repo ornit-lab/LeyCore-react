@@ -10,6 +10,7 @@ import {
   UtensilsCrossed, Heart, ChefHat, Lock, BookOpen, Library, Hash, Layers, Music4,
   Waves, ListMusic, Crown, ScrollText, Check, ArrowRight, Gamepad2, ShoppingBag,
   Flame, Wind, Dices, Gem, FlaskConical, Beef, Swords, Zap, Gauge, ImageIcon, Loader2,
+  Cloud, CloudOff, RefreshCw,
 } from 'lucide-react'
 import { useLeycore } from '@/store/useLeycore'
 import { useMenu } from '@/store/useMenu'
@@ -27,8 +28,9 @@ import { TALES } from '@/data/tales'
 import { TERMS } from '@/data/dictionary'
 import { TRACKS } from '@/data/tracks'
 import { sfxArcade } from '@/lib/arcadeAudio'
+import { useSyncStatus, syncNow } from '@/lib/progressSync'
 import { Button, Card, Chip, SectionHead, Ring, Drawer } from '@/components/ui'
-import { cn, sfx } from '@/lib/utils'
+import { cn, sfx, relTime } from '@/lib/utils'
 import '@/features/arcade/arcade.css'
 
 const ICONS = {
@@ -133,10 +135,76 @@ function IdentityCard() {
             {state === 'free' && <span className="text-ok">свободен</span>}
             {state === 'taken' && <span className="text-crimson-hi">занят</span>}
             {state === 'short' && <span className="text-faint">минимум 3 символа</span>}
-            {state === 'idle' && <span className="text-faint">{profile.email}</span>}
+            {state === 'idle' && <span className="text-faint">ник можно менять в любой момент</span>}
+          </div>
+          <div className="mt-1 flex flex-wrap items-center gap-1.5 font-mono text-[.62rem] text-faint">
+            <span className="truncate">{profile.email}</span>
+            <span>·</span>
+            <span title="ID аккаунта — на всех устройствах должен совпадать">id {profile.id.slice(0, 8)}</span>
           </div>
         </div>
       </div>
+    </Card>
+  )
+}
+
+const SYNC_LABEL = {
+  idle: 'ожидание',
+  syncing: 'синхронизация…',
+  ok: 'всё синхронизировано',
+  error: 'нет связи с сервером',
+}
+
+function SyncCard() {
+  const status = useSyncStatus((s) => s.status)
+  const at = useSyncStatus((s) => s.at)
+  const error = useSyncStatus((s) => s.error)
+  const profile = useAuth((s) => s.profile)
+  const [busy, setBusy] = useState(false)
+
+  const run = useCallback(async () => {
+    setBusy(true); sfx('tap')
+    const res = await syncNow()
+    setBusy(false)
+    if (!res?.ok) {
+      toast.error('Синхронизация не удалась', { description: res?.error || 'проверь сеть' })
+      return
+    }
+    const gained = res.gained || 0
+    toast.success('Прогресс синхронизирован', {
+      description: gained > 0
+        ? `Подтянуто с сервера: ${gained} ед. прогресса`
+        : 'На всех устройствах одинаковые цифры',
+    })
+  }, [])
+
+  const fail = status === 'error'
+  const spin = busy || status === 'syncing'
+  const Icon = fail ? CloudOff : Cloud
+
+  return (
+    <Card className="mb-5 flex flex-wrap items-center gap-4 p-4">
+      <div className={cn('grid size-11 shrink-0 place-items-center rounded-lg border',
+        fail ? 'border-crimson/50 bg-crimson/12 text-crimson-hi' : 'border-ok/45 bg-ok/10 text-ok')}>
+        {spin ? <Loader2 size={18} className="animate-spin" /> : <Icon size={18} />}
+      </div>
+      <div className="min-w-[190px] flex-1">
+        <div className="font-mono text-[.62rem] tracking-wider text-faint uppercase">синхронизация аккаунта</div>
+        <div className={cn('mt-1 font-display text-[.92rem] font-extrabold',
+          fail ? 'text-crimson-hi' : status === 'ok' ? 'text-ok' : 'text-brass-hi')}>
+          {SYNC_LABEL[status] || SYNC_LABEL.idle}
+        </div>
+        <div className="mt-1 text-[.76rem] leading-snug text-muted">
+          {fail
+            ? `Сервер недоступен${error ? `: ${error}` : ''}. Прогресс сохранён на устройстве и уйдёт при восстановлении связи.`
+            : at
+              ? `Последняя сверка: ${relTime(at)} · id ${profile?.id?.slice(0, 8) || '—'}`
+              : `Один аккаунт — одна статистика: вход с любого устройства подтягивает её. id ${profile?.id?.slice(0, 8) || '—'}`}
+        </div>
+      </div>
+      <Button variant="ghost" className="!py-2 !text-[.72rem]" disabled={spin} onClick={run}>
+        <RefreshCw size={13} className={cn(spin && 'animate-spin')} /> Синхронизировать
+      </Button>
     </Card>
   )
 }
@@ -225,7 +293,8 @@ export default function ProfilePage() {
           }
         />
 
-             <IdentityCard />
+        <IdentityCard />
+        <SyncCard />
 
         <Card className="mb-5 flex flex-wrap items-center gap-4 p-4">
           <div className="grid size-14 shrink-0 place-items-center rounded-lg border border-brass/50 bg-brass/12 text-brass-hi">
