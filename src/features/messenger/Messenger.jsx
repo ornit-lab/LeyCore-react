@@ -121,7 +121,8 @@ const Row = memo(function Row({ m, mine, author, showAuthor, find, fresh, onMenu
       <div className={cn('msgr-bub', bare && 'bare')}>
         {showAuthor && !bare && <div className="msgr-author">{author}</div>}
         {m.meta?.reply && <div className="msgr-quote">↩ {m.meta.reply}</div>}
-        {st && <img className="msgr-sticker" src={st.svg} alt={st.name} title={st.name} />}
+        {st && <img className="msgr-sticker" src={st.src} alt={st.name} title={st.name} loading="lazy" decoding="async" />}
+        {m.kind === 'sticker' && !st && <div className="msgr-sticker-gone">Стикер из старого пака</div>}
         {m.kind === 'image' && m.media_url && (
           <img className="msgr-photo" src={m.media_url} alt="" loading="lazy" decoding="async"
             onClick={() => onLightbox(m.media_url)} />
@@ -188,6 +189,14 @@ const Composer = memo(function Composer({ chatId, isBot, onSend, onPhoto, replyT
   useEffect(() => { setText(''); setStickers(false) }, [chatId])
   useEffect(() => () => { cap.current?.cancel() }, [])
 
+  const replyLabel = useMemo(() => {
+    if (!replyTo) return ''
+    if (replyTo.kind === 'sticker') return STICKER_BY_ID[replyTo.meta?.sticker || replyTo.sticker]?.name || 'Стикер'
+    if (replyTo.kind === 'image') return 'Фото'
+    if (replyTo.kind === 'voice') return 'Голосовое'
+    return replyTo.body || ''
+  }, [replyTo])
+
   const submit = useCallback(() => {
     const v = text.trim()
     if (!v && !editing) return
@@ -238,7 +247,7 @@ const Composer = memo(function Composer({ chatId, isBot, onSend, onPhoto, replyT
         {(replyTo || editing) && (
           <motion.div className="msgr-ctx" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: .16 }}>
             {editing ? <Pencil size={13} className="text-brass-hi" /> : <Reply size={13} className="text-brass-hi" />}
-            <span>{editing ? `Правка: ${editing.body}` : `Ответ: ${replyTo.body || replyTo.kind}`}</span>
+            <span>{editing ? `Правка: ${editing.body}` : `Ответ: ${replyLabel}`}</span>
             <button className="msgr-ico" onClick={onCancel}><X size={13} /></button>
           </motion.div>
         )}
@@ -248,14 +257,14 @@ const Composer = memo(function Composer({ chatId, isBot, onSend, onPhoto, replyT
         {stickers && (
           <motion.div className="msgr-stickers" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: .18 }}>
             <div className="mb-2 flex items-center justify-between">
-              <span className="font-mono text-[.6rem] uppercase tracking-wider text-brass-hi">Стикерпак «Василич»</span>
+              <span className="font-mono text-[.6rem] uppercase tracking-wider text-brass-hi">Стикерпак «Бобнит»</span>
               <button className="msgr-ico" onClick={() => setStickers(false)}><X size={13} /></button>
             </div>
             <div className="msgr-sticker-grid">
               {STICKERS.map((s) => (
                 <button key={s.id} className="msgr-sticker-btn" title={s.name}
                   onClick={() => { onSend('', null, s.id); setStickers(false) }}>
-                  <img src={s.svg} alt={s.name} loading="lazy" /><span>{s.name}</span>
+                  <img src={s.src} alt={s.name} loading="lazy" decoding="async" /><span>{s.name}</span>
                 </button>
               ))}
             </div>
@@ -331,6 +340,7 @@ function BobnitThread({ onMenu, find }) {
   const rows = useMemo(() => {
     const out = []; let prev = null
     for (const m of bobnit) {
+      if (m.sticker && !STICKER_BY_ID[m.sticker]) continue
       const k = dayKey(m.at)
       if (k !== prev) { out.push({ sep: true, key: 'd' + k, label: dayLabel(m.at) }); prev = k }
       out.push({ sep: false, key: m.id, m })
@@ -426,9 +436,14 @@ function RealThread({ chat, uid, onMenu, find, onLightbox }) {
       } else if (sticker) {
         await api.sendMessage({ chat_id: chat.id, author_id: uid, kind: 'sticker', body: '', meta: { sticker } })
       } else {
+        const quote = st.replyTo
+          ? (st.replyTo.kind === 'sticker'
+              ? (STICKER_BY_ID[st.replyTo.meta?.sticker]?.name || 'Стикер')
+              : (st.replyTo.body || st.replyTo.kind || ''))
+          : ''
         await api.sendMessage({
           chat_id: chat.id, author_id: uid, kind: 'text', body: text,
-          meta: st.replyTo ? { reply: `${st.replyTo.authorName || ''}: ${(st.replyTo.body || '').slice(0, 90)}` } : {},
+          meta: st.replyTo ? { reply: `${st.replyTo.authorName || ''}: ${String(quote).slice(0, 90)}` } : {},
         })
       }
       st.clearContext()

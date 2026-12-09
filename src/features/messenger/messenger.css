@@ -68,7 +68,8 @@
 .msgr-dots { position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 7px; border: 1px solid var(--color-line); background: color-mix(in oklab, var(--color-ink) 82%, transparent); color: var(--color-muted); cursor: pointer; opacity: 0; transition: opacity .15s; }
 .msgr-bub:hover .msgr-dots, .msgr-dots:focus-visible { opacity: 1; }
 .msgr-photo { display: block; max-width: 320px; width: 100%; border-radius: 11px; border: 1px solid var(--color-line); cursor: zoom-in; }
-.msgr-sticker { width: 112px; height: 112px; display: block; }
+.msgr-sticker { display: block; width: auto; height: auto; max-height: 150px; max-width: 100%; filter: drop-shadow(0 10px 18px rgb(0 0 0 / .55)); }
+.msgr-sticker-gone { font-family: var(--font-mono); font-size: .68rem; color: var(--color-faint); padding: 4px 2px; }
 
 /* ── контекстное меню: fixed-слой + absolute-карточка, никогда не съезжает ── */
 .msgr-menu-layer { position: fixed; inset: 0; z-index: 420; }
@@ -114,10 +115,10 @@
 .msgr-rec-wave i.loud { background: var(--color-crimson-hi); }
 
 .msgr-stickers { border-top: 1px solid var(--color-line); background: var(--color-ink); padding: 12px 14px; overflow: hidden; }
-.msgr-sticker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 8px; max-height: 186px; overflow-y: auto; }
+.msgr-sticker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 8px; max-height: 210px; overflow-y: auto; }
 .msgr-sticker-btn { padding: 6px; border-radius: 12px; border: 1px solid var(--color-line); background: var(--color-panel); cursor: pointer; transition: border-color .15s, transform .12s; }
 .msgr-sticker-btn:hover { border-color: var(--color-brass); transform: translateY(-2px); }
-.msgr-sticker-btn img { width: 100%; aspect-ratio: 1; display: block }
+.msgr-sticker-btn img { width: 100%; height: 64px; object-fit: contain; display: block }
 .msgr-sticker-btn span { display: block; margin-top: 3px; font-family: var(--font-mono); font-size: .53rem; color: var(--color-faint); text-align: center }
 
 .msgr-typing { display: inline-flex; gap: 4px; align-items: center; padding: 9px 13px }
