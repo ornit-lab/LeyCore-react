@@ -112,7 +112,7 @@ const VoiceBubble = memo(function VoiceBubble({ url, peaks, duration }) {
 })
 
 /* ─────────── строка сообщения ─────────── */
-const Row = memo(function Row({ m, mine, author, showAuthor, find, fresh, onMenu, onLightbox }) {
+const Row = memo(function Row({ m, mine, author, showAuthor, find, fresh, onMenu, onLightbox, onMediaLoad }) {
   const st = m.kind === 'sticker' ? STICKER_BY_ID[m.sticker || m.meta?.sticker] : null
   const bare = (m.kind === 'voice' || m.kind === 'image' || st) && !m.body
   const html = useMemo(() => (m.body ? md(m.body, find) : ''), [m.body, find])
@@ -124,7 +124,8 @@ const Row = memo(function Row({ m, mine, author, showAuthor, find, fresh, onMenu
         {st && <img className="msgr-sticker" src={st.src} alt={st.name} title={st.name} loading="lazy" decoding="async" />}
         {m.kind === 'sticker' && !st && <div className="msgr-sticker-gone">Стикер из старого пака</div>}
         {m.kind === 'image' && m.media_url && (
-          <img className="msgr-photo" src={m.media_url} alt="" loading="lazy" decoding="async"
+                   <img className="msgr-photo" src={m.media_url} alt="" loading="lazy" decoding="async"
+            onLoad={onMediaLoad}
             onClick={() => onLightbox(m.media_url)} />
         )}
         {m.kind === 'voice' && m.media_url && <VoiceBubble url={m.media_url} peaks={m.meta?.peaks} duration={m.meta?.duration || 0} />}
@@ -397,6 +398,7 @@ function RealThread({ chat, uid, onMenu, find, onLightbox }) {
   const box = useRef(null)
   const openedAt = useRef(Date.now())
   const stick = useRef(true)
+  const prevScroll = useRef({ h: 0, firstId: '', lastId: '' })
 
   const q = useInfiniteQuery({
     queryKey: ['msgs', chat.id],
@@ -406,14 +408,35 @@ function RealThread({ chat, uid, onMenu, find, onLightbox }) {
     staleTime: 15000,
   })
 
-  const msgs = useMemo(() => (q.data?.pages || []).flatMap((p) => [...p.rows].reverse()).reverse(), [q.data])
-  const ordered = useMemo(() => [...msgs].reverse(), [msgs])
+  // Страницы идут от новых к старым, внутри страницы — от старых к новым.
+  // Разворачиваем каждую и склеиваем: сверху старое, снизу свежее.
+  const ordered = useMemo(
+    () => (q.data?.pages || []).flatMap((p) => [...p.rows].reverse()).reverse(),
+    [q.data]
+  )
 
-  useEffect(() => { openedAt.current = Date.now(); stick.current = true }, [chat.id])
+  useEffect(() => {
+    openedAt.current = Date.now()
+    stick.current = true
+    prevScroll.current = { h: 0, firstId: '', lastId: '' }
+  }, [chat.id])
   useEffect(() => {
     const el = box.current
-    if (el && stick.current) el.scrollTop = el.scrollHeight
+    if (!el) return
+    const firstId = ordered[0]?.id || ''
+    const lastId = ordered[ordered.length - 1]?.id || ''
+    const p = prevScroll.current
+    // Подгрузили ранние — держим место чтения, а не прыгаем вниз
+    const prepended = p.firstId && firstId !== p.firstId && lastId === p.lastId
+    if (prepended) el.scrollTop = el.scrollHeight - p.h
+    else if (stick.current) el.scrollTop = el.scrollHeight
+    prevScroll.current = { h: el.scrollHeight, firstId, lastId }
   }, [ordered.length])
+
+  const pinToBottom = useCallback(() => {
+    const el = box.current
+    if (el && stick.current) el.scrollTop = el.scrollHeight
+  }, [])
   useEffect(() => { api.markRead(chat.id, uid).then(() => qc.invalidateQueries({ queryKey: ['chats', uid] })) }, [chat.id, uid, ordered.length, qc])
 
   const send = useCallback(async (text, voice, sticker) => {
@@ -489,7 +512,7 @@ function RealThread({ chat, uid, onMenu, find, onLightbox }) {
               author={chat.kind === 'dm' ? chat.title : (chat.members.find((x) => x.id === r.m.author_id)?.nickname || 'Участник')}
               showAuthor={chat.kind !== 'dm' && r.m.author_id !== uid} find={find}
               fresh={new Date(r.m.created_at).getTime() > openedAt.current}
-              onMenu={onMenu} onLightbox={onLightbox} />)}
+              onMenu={onMenu} onLightbox={onLightbox} onMediaLoad={pinToBottom} />)}
       </div>
       <Composer chatId={chat.id} onSend={send} onPhoto={sendPhoto}
         replyTo={replyTo} editing={editing} onCancel={() => useMessenger.getState().clearContext()} />
