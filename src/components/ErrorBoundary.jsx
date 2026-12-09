@@ -46,7 +46,7 @@ export default class ErrorBoundary extends Component {
               Попробовать снова
             </button>
             <button
-              onClick={() => { window.location.href = '/' }}
+              onClick={() => { window.location.href = import.meta.env.BASE_URL || '/' }}
               style={{
                 padding: '10px 16px', borderRadius: 10, cursor: 'pointer', fontWeight: 700,
                 border: '1px solid #2C2238', color: '#ECE6F2', background: '#1F1729',

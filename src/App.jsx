@@ -24,6 +24,11 @@ const Fall = () => (
   </div>
 )
 
+// Приложение живёт в подпапке GitHub Pages (/LeyCore-react/),
+// поэтому роутер должен знать basename. В dev BASE_URL = '/'.
+const BASE = import.meta.env.BASE_URL
+const basename = BASE.replace(/\/+$/, '') || '/'
+
 function ArcadeOnly({ children }) {
   return useLeycore((s) => s.arcadeMode) ? children : <Navigate to="/" replace />
 }
@@ -36,7 +41,7 @@ function AuthOnly({ children }) {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={basename}>
       <Shell>
         <Suspense fallback={<Fall />}>
           <Routes>

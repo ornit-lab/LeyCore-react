@@ -65,7 +65,7 @@ export const useAuth = create((set, get) => ({
   magic: async (email) => {
     set({ error: '' })
     const { error } = await supabase.auth.signInWithOtp({
-      email, options: { emailRedirectTo: window.location.origin },
+      email, options: { emailRedirectTo: `${window.location.origin}${import.meta.env.BASE_URL}` },
     })
     if (error) { set({ error: error.message }); return false }
     set({ error: 'Ссылка для входа улетела на почту.' })
