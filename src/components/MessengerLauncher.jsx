@@ -14,7 +14,7 @@ export default function MessengerLauncher() {
     <AnimatePresence>
       {!open && (
         <motion.button
-          className="msgr-fab" style={{ bottom: trackId ? 92 : 24 }}
+          className="msgr-fab" style={{ bottom: `calc(${trackId ? 92 : 24}px + env(safe-area-inset-bottom, 0px))` }}
           initial={{ opacity: 0, scale: .85, y: 16 }} animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: .88, y: 12 }}
           transition={{ type: 'spring', stiffness: 320, damping: 26 }}

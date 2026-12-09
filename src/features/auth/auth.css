@@ -58,3 +58,13 @@
 .auth-chip img, .auth-chip .fb { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; flex: none; }
 .auth-chip .fb { display: grid; place-items: center; background: linear-gradient(150deg, var(--color-plum-hi), var(--color-rose)); color: #fff; font-family: var(--font-display); font-size: .7rem; font-weight: 800; }
 @media (max-width: 768px) { .auth-door span, .auth-chip .nm { display: none; } .auth-door { padding: 8px 10px; } }
+
+/* ── полноразмерные кнопки аккаунта в бургер-меню (телефоны) ──
+   здесь подписи нужны всегда, поэтому перекрываем правила выше по специфичности */
+.auth-door.hdr-door-drawer { width: 100%; padding: 9px 12px; }
+.auth-door.hdr-door-drawer span { display: inline; }
+.auth-chip .nm.hdr-nm-drawer { display: block; }
+.auth-swap.hdr-swap-drawer {
+  display: flex; align-items: center; justify-content: flex-start; gap: 8px;
+  width: 100%; height: auto; min-height: 36px; padding: 8px 12px;
+}

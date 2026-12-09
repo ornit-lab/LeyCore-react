@@ -1,7 +1,15 @@
 /* offscreen-карточки браузер не рендерит вовсе: на странице 20–34 карточки */
 .dish-perspective { perspective: 1500px; content-visibility: auto; contain-intrinsic-size: auto 285px; }
 
+/* ─────────── СОСТОЯНИЕ РАСКРЫТИЯ КАРТОЧКИ ───────────
+   --open : 0/1  → множитель для «выезжающих» слоёв
+   --rows : 0fr/1fr → строка сетки блока со статистикой и кнопками
+   --clamp: 2/3  → сколько строк описания показывать
+   --play : пауза декоративных анимаций (на паузе карточку не перерисовываем)
+   ПК  → раскрытие по наведению мыши (@media hover: hover).
+   Тач → раскрытие по тапу, класс .is-open (ховер на тач-экранах «залипает»)  */
 .dish-card {
+  --open: 0; --rows: 0fr; --clamp: 2; --play: paused; --chev: 0deg;
   position: relative; width: 100%; aspect-ratio: 200 / 290;
   border-radius: 18px; overflow: hidden; cursor: pointer;
   transform-style: preserve-3d;
@@ -11,7 +19,18 @@
   transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px));
   transition: transform .45s cubic-bezier(.23,1,.32,1), box-shadow .4s ease, border-color .3s;
 }
-.dish-card:hover { --lift: -6px; border-color: color-mix(in oklab, var(--dish-accent) 55%, transparent); box-shadow: 0 30px 58px -18px rgb(0 0 0 / .95); }
+.dish-card.is-open {
+  --open: 1; --rows: 1fr; --clamp: 3; --play: running; --chev: 180deg; --lift: -4px;
+  border-color: color-mix(in oklab, var(--dish-accent) 55%, transparent);
+  box-shadow: 0 30px 58px -18px rgb(0 0 0 / .95);
+}
+@media (hover: hover) and (pointer: fine) {
+  .dish-card:hover {
+    --open: 1; --rows: 1fr; --clamp: 3; --play: running; --chev: 180deg; --lift: -6px;
+    border-color: color-mix(in oklab, var(--dish-accent) 55%, transparent);
+    box-shadow: 0 30px 58px -18px rgb(0 0 0 / .95);
+  }
+}
 .dish-card:active { --lift: -2px; }
 
 .dish-mica {
@@ -24,10 +43,9 @@
   background-size: 400% 400%;
   animation: dishMica 9s linear infinite;
   /* анимация background-position + color-dodge = перерисовка карточки каждый кадр.
-     Держим на паузе, пока курсор не на карточке — визуально там же, где её видно. */
-  animation-play-state: paused;
+     Держим на паузе, пока карточка не раскрыта (ховер/тап) — визуально там же, где её видно. */
+  animation-play-state: var(--play, paused);
 }
-.dish-card:hover .dish-mica { animation-play-state: running; }
 @keyframes dishMica { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
 
 .dish-noise {
@@ -36,20 +54,23 @@
 }
 
 .dish-holo {
-  position: absolute; inset: 0; z-index: 6; pointer-events: none; opacity: 0;
+  position: absolute; inset: 0; z-index: 6; pointer-events: none;
+  opacity: calc(var(--open, 0) * .5);
   transition: opacity .35s ease;
   background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%),
     color-mix(in oklab, var(--dish-accent) 42%, transparent), transparent 62%);
   mix-blend-mode: screen;
 }
-.dish-card:hover .dish-holo { opacity: .5; }
 
 .dish-sweep {
-  position: absolute; top: 0; left: -100%; width: 50%; height: 100%; z-index: 15;
+  position: absolute; top: 0; left: calc(-100% + var(--open, 0) * 250%); width: 50%; height: 100%; z-index: 15;
   pointer-events: none; transform: skewX(-25deg); transition: left .5s ease;
   background: linear-gradient(to right, transparent, rgb(255 255 255 / .16), transparent);
 }
-.dish-card:hover .dish-sweep { left: 150%; transition: left .75s ease; }
+.dish-card.is-open .dish-sweep { transition: left .75s ease; }
+@media (hover: hover) and (pointer: fine) {
+  .dish-card:hover .dish-sweep { transition: left .75s ease; }
+}
 
 .dish-art {
   position: absolute; top: 4%; left: 5%; right: 5%; height: 62%;
@@ -64,9 +85,8 @@
   /* blur(30px) убран: радиальный градиент сам даёт мягкий ореол, а на каждой карточке
      он переrasterizовывался при каждом кадре анимации */
   animation: dishGlow 4.5s ease-in-out infinite alternate;
-  animation-play-state: paused;
+  animation-play-state: var(--play, paused);
 }
-.dish-card:hover .dish-art-glow { animation-play-state: running; }
 @keyframes dishGlow { from{transform:scale(.82);opacity:.16} to{transform:scale(1.1);opacity:.34} }
 .dish-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; }
 .dish-art-scrim { position: absolute; inset: 0; z-index: 3; background: linear-gradient(180deg, rgb(10 7 16 / .82) 0%, transparent 42%, rgb(10 7 16 / .55) 100%); }
@@ -91,14 +111,19 @@
   box-shadow: inset 0 1px 0 rgb(255 255 255 / .18);
 }
 
+/* шеврон-подсказка «нажми — раскроется». Виден только на тач-экранах,
+   на ПК раскрытие и так делает наведение мыши */
+.dish-more { display: none; }
+
 .dish-content {
-  position: absolute; bottom: 4%; left: 5%; right: 5%; height: 34%; z-index: 10;
+  position: absolute; bottom: 4%; left: 5%; right: 5%; z-index: 10;
+  /* высота по контенту: в свёрнутом виде плашка обтягивает бейдж и описание,
+     при раскрытии вверх выезжают статистика и кнопки — без пустого тёмного поля */
+  height: auto; max-height: 70%;
   padding: 10px; box-sizing: border-box; overflow: hidden;
   border-radius: 10px; border-top: 1px solid rgb(255 255 255 / .09);
   background: rgb(16 11 22 / .94);
-  transition: height .38s cubic-bezier(.23,1,.32,1);
 }
-.dish-card:hover .dish-content { height: 60%; }
 
 .dish-rarity {
   display: inline-block; font-family: var(--font-mono); font-size: .53rem;
@@ -114,12 +139,17 @@
 .dish-ability::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--dish-accent), transparent); }
 .dish-desc {
   margin-top: 5px; font-size: .63rem; line-height: 1.45; color: var(--color-muted);
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  display: -webkit-box; -webkit-line-clamp: var(--clamp, 2); -webkit-box-orient: vertical; overflow: hidden;
 }
-.dish-card:hover .dish-desc { -webkit-line-clamp: 3; }
 
-.dish-extra { opacity: 0; transform: translateY(8px); transition: opacity .3s ease .06s, transform .3s ease .06s; }
-.dish-card:hover .dish-extra { opacity: 1; transform: none; }
+/* блок «статистика + кнопки»: строка сетки 0fr → 1fr,
+   поэтому высота выезжает плавно и без магических пикселей */
+.dish-extra {
+  display: grid; grid-template-rows: var(--rows, 0fr);
+  opacity: var(--open, 0);
+  transition: grid-template-rows .4s cubic-bezier(.23,1,.32,1), opacity .3s ease;
+}
+.dish-extra-in { min-height: 0; overflow: hidden; }
 
 .dish-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 8px; }
 .dish-stat { display: flex; flex-direction: column; align-items: center; border-right: 1px solid rgb(255 255 255 / .09); }
@@ -147,17 +177,32 @@
   display: none;
 }
 
+/* ─────────── ТАЧ-ЭКРАНЫ ─────────── */
 @media (hover: none) {
-  .dish-content { height: 60%; }
-  .dish-extra { opacity: 1; transform: none; }
-  .dish-desc { -webkit-line-clamp: 3; }
-  .dish-card { transform: none !important; }
+  /* 3D-наклон не нужен: только мягкий подъём раскрытой карточки */
+  .dish-card { transform: translateY(var(--lift, 0px)); }
+
+  .dish-more {
+    flex: none; display: grid; place-items: center; width: 18px; height: 18px;
+    border-radius: 50%; border: 1px solid rgb(255 255 255 / .16);
+    background: rgb(255 255 255 / .1); color: var(--color-muted);
+    transform: rotate(var(--chev, 0deg));
+    transition: transform .35s cubic-bezier(.23,1,.32,1), color .2s;
+  }
+  .dish-card.is-open .dish-more { color: var(--dish-accent); border-color: color-mix(in oklab, var(--dish-accent) 55%, transparent); }
+}
+
+/* Сетка карточек. min(…, 100%) не даёт треку стать шире экрана на узких телефонах */
+.dish-grid {
+  display: grid; gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr));
 }
 
 /* Мобильные размеры держим здесь: menu.css подключается позже mobile.css,
    поэтому правила для .dish-* из mobile.css перекрывались базовыми и не работали. */
 @media (max-width: 768px) {
   .dish-perspective { perspective: 900px; }
+  .dish-grid { gap: 14px; }
   .dish-title { font-size: .66rem; }
   .dish-orb { width: 26px; height: 26px; font-size: .64rem; }
   .dish-content { padding: 8px; }
@@ -166,8 +211,28 @@
   .dish-acts { gap: 6px; margin-top: 9px; }
   .dish-act { font-size: .72rem; min-height: 36px; padding: 9px 6px; }
 }
+
+/* Узкие смартфоны: две карточки в ряд + уменьшенная типографика,
+   чтобы кнопки «История» / «Рецепт» не вылезали за карточку */
+@media (max-width: 560px) {
+  .dish-grid { grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); gap: 10px; }
+  .dish-title { font-size: .6rem; }
+  .dish-orb { width: 22px; height: 22px; font-size: .58rem; }
+  .dish-more { width: 16px; height: 16px; }
+  .dish-content { padding: 7px; border-radius: 9px; }
+  .dish-rarity { font-size: .46rem; letter-spacing: .05em; padding: 2px 5px; }
+  .dish-ability { font-size: .62rem; margin-top: 6px; gap: 4px; }
+  .dish-desc { font-size: .55rem; margin-top: 4px; line-height: 1.4; }
+  .dish-stats { margin-top: 7px; gap: 2px; }
+  .dish-stat-l { font-size: .43rem; letter-spacing: .04em; }
+  .dish-stat-v { font-size: .62rem; }
+  .dish-acts { gap: 5px; margin-top: 7px; }
+  .dish-act { font-size: .54rem; min-height: 36px; padding: 6px 2px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .dish-mica, .dish-art-glow { animation: none; }
   .dish-card { transform: none !important; transition: box-shadow .2s; }
   .dish-sweep { display: none; }
+  .dish-extra, .dish-more { transition: none; }
 }

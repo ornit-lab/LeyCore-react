@@ -1,6 +1,14 @@
 /* ============ ОБЩАЯ МОБИЛЬНАЯ АДАПТАЦИЯ + ЭКОНОМИЯ GPU ============ */
 html, body { max-width: 100%; overflow-x: hidden; }
 img, video, canvas { max-width: 100%; }
+/* длинные слова/ссылки не растягивают контейнер шире экрана */
+body { overflow-wrap: break-word; }
+input, select, textarea { min-width: 0; max-width: 100%; }
+
+/* ============ БЕЗОПАСНЫЕ ЗОНЫ ============
+   viewport-fit=cover (index.html) + env(...): нижние панели не уезжают
+   под домашний индикатор iPhone и жестовую навигацию Android */
+.np-bar { padding-bottom: env(safe-area-inset-bottom, 0px); }
 
 @media (max-width: 768px) {
   /* фон не анимируется на телефонах — минус постоянная перекраска */
@@ -41,7 +49,7 @@ img, video, canvas { max-width: 100%; }
   .tc-tab { padding: 10px 6px; font-size: .68rem; }
   .tc-dist-grid { grid-template-columns: 1fr; }
   .tc-pp-grid { grid-template-columns: 1fr; }
-  .tc-quest-btns { right: -26px; }
+  .tc-quest-btns { right: -8px; }
   .echo-fab { width: 108px; }
   .echo-stage { width: 92px; height: 92px; }
   .echo-main { grid-template-columns: 1fr; grid-template-rows: minmax(220px, 1fr) auto; }
@@ -82,6 +90,42 @@ img, video, canvas { max-width: 100%; }
   .grim-dot { width: 12px; height: 12px; }
   /* ползунок громкости/позиции в плеере — палец больше не промахивается */
   .lyr-scrub { display: flex; align-items: center; min-height: 34px; }
+}
+
+/* ============ ШАПКА: НИЧЕГО НЕ ВЫЕЗЖАЕТ ЗА ЭКРАН ============
+   На узких телефонах второстепенные кнопки переезжают в бургер-меню
+   (звук, смена аккаунта, выход), в шапке остаются только главные */
+@media (max-width: 480px) {
+  .hdr-sound,
+  .hdr-swap,
+  .hdr-door { display: none !important; }
+
+  header.glass > div {
+    padding-left: max(10px, env(safe-area-inset-left, 0px));
+    padding-right: max(10px, env(safe-area-inset-right, 0px));
+  }
+}
+@media (min-width: 481px) {
+  /* на планшетах и ПК эти кнопки есть в шапке — в бургер-меню они лишние */
+  .hdr-drawer-sound { display: none !important; }
+}
+@media (max-width: 400px) {
+  .hdr-word { font-size: .78rem; }
+  .lamp-btn { width: 28px; height: 44px; }
+  .wx-chip { padding: 6px 8px; }
+  header .auth-chip { padding: 4px; }
+}
+@media (max-width: 340px) {
+  /* 320px-экранам оставляем только знак — иначе шапка физически не влезает */
+  .hdr-word { display: none; }
+}
+
+/* iOS Safari автоматически зумит страницу при фокусе на поле
+   со шрифтом меньше 16px — из-за этого «вся страница въезжает» */
+@media (max-width: 768px) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea { font-size: 16px; }
 }
 
 /* системная настройка «меньше движения» глушит всю декоративную анимацию */

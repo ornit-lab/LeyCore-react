@@ -103,42 +103,58 @@ function ArcadeCluster({ onPick, compact }) {
   )
 }
 
-function SoundToggle() {
+function SoundToggle({ className }) {
   const sound = useLeycore((s) => s.sound)
   const toggle = useLeycore((s) => s.toggleSound)
   return (
     <button onClick={() => { const v = toggle(); if (v) sfx('open') }} aria-pressed={sound}
-      className={cn('flex items-center gap-2 rounded-md border px-2.5 py-2 font-mono text-[.66rem] tracking-wider uppercase transition',
-        sound ? 'border-ok/50 bg-ok/12 text-ok' : 'border-line bg-raised text-faint')}>
+      className={cn('flex items-center justify-center gap-2 rounded-md border px-2.5 py-2 font-mono text-[.66rem] tracking-wider uppercase transition',
+        sound ? 'border-ok/50 bg-ok/12 text-ok' : 'border-line bg-raised text-faint', className)}>
       {sound ? <Volume2 size={15} /> : <VolumeX size={15} />}
       <span className="hidden xl:inline">{sound ? 'звук вкл' : 'звук выкл'}</span>
     </button>
   )
 }
 
-function AccountControls() {
+/* bar — компактные иконки в шапке; drawer — полноразмерные кнопки в бургер-меню */
+function AccountControls({ variant = 'bar', onPick }) {
   const status = useAuth((s) => s.status)
   const profile = useAuth((s) => s.profile)
   const navigate = useNavigate()
+  const door = variant === 'drawer'
+    ? 'auth-door hdr-door-drawer w-full justify-center'
+    : 'auth-door hdr-door'
+  const swap = variant === 'drawer'
+    ? 'auth-swap hdr-swap-drawer w-full gap-2 px-3'
+    : 'auth-swap hdr-swap'
+  const pick = () => onPick?.()
+
   if (status !== 'ready') {
     return (
-      <button className="auth-door" onClick={() => useAuth.getState().openGate('login')}>
+      <button className={variant === 'drawer' ? 'auth-door hdr-door-drawer w-full justify-center' : 'auth-door hdr-door-entry'}
+        onClick={() => { pick(); useAuth.getState().openGate('login') }}>
         <LogOut size={15} className="rotate-180" /><span>Войти</span>
       </button>
     )
   }
   return (
     <>
-      <button className="auth-chip" onClick={() => navigate('/profile')} title={`${profile?.nickname} · ${profile?.title}`}>
+      <button className={variant === 'drawer' ? 'auth-chip w-full justify-start' : 'auth-chip'}
+        onClick={() => { pick(); navigate('/profile') }} title={`${profile?.nickname} · ${profile?.title}`}>
         {profile?.avatar_url
           ? <img src={profile.avatar_url} alt="" />
           : <span className="fb">{(profile?.nickname?.[0] || '?').toUpperCase()}</span>}
-        <span className="nm hidden max-w-[110px] truncate font-display text-[.72rem] font-bold lg:block">{profile?.nickname}</span>
+        <span className={cn('nm truncate font-display text-[.72rem] font-bold',
+          variant === 'drawer' ? 'hdr-nm-drawer block max-w-none' : 'hidden max-w-[110px] lg:block')}>
+          {profile?.nickname}
+        </span>
       </button>
-      <button className="auth-swap" title="Сменить аккаунт" onClick={() => { sfx('tap'); useAuth.getState().switchAccount() }}>
-        <RefreshCw size={15} />
+      <button className={swap} title="Сменить аккаунт"
+        onClick={() => { pick(); sfx('tap'); useAuth.getState().switchAccount() }}>
+        <RefreshCw size={15} />{variant === 'drawer' && <span className="font-mono text-[.66rem] tracking-wider uppercase">сменить аккаунт</span>}
       </button>
-      <button className="auth-door" title="Выйти" onClick={() => { sfx('close'); useAuth.getState().signOut() }}>
+      <button className={door} title="Выйти"
+        onClick={() => { pick(); sfx('close'); useAuth.getState().signOut() }}>
         <LogOut size={15} /><span>Выйти</span>
       </button>
     </>
@@ -173,20 +189,20 @@ export default function Shell({ children }) {
       <div className="aurora" /><div className="grain" />
 
       <header className="glass fixed inset-x-0 top-0 z-50 h-16">
-        <div className="mx-auto flex h-full max-w-[1440px] items-center gap-2 px-3 sm:gap-3 sm:px-6">
+        <div className="mx-auto flex h-full max-w-[1440px] items-center gap-1.5 px-2.5 sm:gap-3 sm:px-6">
           <button onClick={() => { sfx('tap'); setOpen(true) }}
             className="grid size-9 shrink-0 place-items-center rounded-md border border-line bg-raised text-muted lg:hidden" aria-label="Меню">
             <Menu size={17} />
           </button>
-          <div className="flex min-w-0 items-center gap-3">
-            <div className="grid size-9 shrink-0 place-items-center rounded-md border border-plum-deep bg-gradient-to-b from-plum-hi to-plum"><Zap size={17} /></div>
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+            <div className="grid size-8 shrink-0 place-items-center rounded-md border border-plum-deep bg-gradient-to-b from-plum-hi to-plum sm:size-9"><Zap size={16} /></div>
             <div className="min-w-0">
-              <div className="font-display text-[.95rem] leading-none font-extrabold tracking-tight">LEYCORE</div>
+              <div className="hdr-word truncate font-display text-[.88rem] leading-none font-extrabold tracking-tight sm:text-[.95rem]">LEYCORE</div>
               <div className="mt-1 hidden truncate font-mono text-[.6rem] tracking-[.18em] text-faint uppercase md:block">карта восприятия</div>
             </div>
           </div>
           <Lamp />
-          <div className="ml-auto flex items-center gap-2">
+          <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
             <div className="hidden items-center gap-2 font-mono text-[.7rem] text-muted 2xl:flex">
               <span className="size-1.5 rounded-full bg-ok" style={{ animation: 'pulseDot 2.4s infinite' }} />
               {clock.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })}
@@ -198,7 +214,7 @@ export default function Shell({ children }) {
               title="Секретный сейф TerraCore">
               <Lock size={15} /><span className="hidden xl:inline">{unlocked ? 'TerraCore' : 'Сейф'}</span>
             </button>
-            <SoundToggle />
+            <SoundToggle className="hdr-sound" />
             <AccountControls />
           </div>
         </div>
@@ -219,7 +235,7 @@ export default function Shell({ children }) {
               onClick={() => setOpen(false)} className="absolute inset-0 bg-ink/80 backdrop-blur-sm" />
             <motion.div initial={{ x: '-100%' }} animate={{ x: 0 }} exit={{ x: '-100%' }}
               transition={{ type: 'spring', stiffness: 280, damping: 30 }}
-              className="absolute top-0 left-0 h-full w-[290px] overflow-y-auto border-r border-line bg-base px-4 py-5">
+              className="absolute top-0 left-0 flex h-full w-[min(290px,86vw)] flex-col overflow-y-auto border-r border-line bg-base px-4 py-5">
               <div className="mb-5 flex items-center justify-between">
                 <span className="font-display text-sm font-extrabold">LEYCORE</span>
                 <button onClick={() => setOpen(false)} className="grid size-8 place-items-center rounded-md border border-line bg-raised text-muted" aria-label="Закрыть"><X size={15} /></button>
@@ -227,6 +243,13 @@ export default function Shell({ children }) {
               <CoreLinks onPick={() => setOpen(false)} />
               <div className="hair my-5" />
               <ArcadeCluster onPick={() => setOpen(false)} compact />
+              {/* звук и аккаунт: на узких экранах уезжают из шапки сюда */}
+              <div className="hair my-5" />
+              <div className="flex flex-col gap-2">
+                <div className="px-1 font-mono text-[.6rem] tracking-[.16em] text-faint uppercase">звук и аккаунт</div>
+                <SoundToggle className="hdr-drawer-sound w-full" />
+                <AccountControls variant="drawer" onPick={() => setOpen(false)} />
+              </div>
             </motion.div>
           </div>
         )}

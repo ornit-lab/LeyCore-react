@@ -26,7 +26,7 @@ export default function NowPlayingBar() {
         <motion.div
           initial={{ y: 90 }} animate={{ y: 0 }} exit={{ y: 90 }}
           transition={{ type: 'spring', stiffness: 300, damping: 32 }}
-          className="glass fixed inset-x-0 bottom-0 z-[60] border-t border-line lg:pl-[264px]"
+          className="np-bar glass fixed inset-x-0 bottom-0 z-[60] border-t border-line lg:pl-[264px]"
         >
           <div className="h-0.5 w-full bg-raised">
             <div className="h-full transition-[width] duration-100 ease-linear"

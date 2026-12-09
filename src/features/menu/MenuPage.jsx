@@ -327,6 +327,10 @@ export default function MenuPage() {
   const [cat, setCat] = useState('all')
   const [query, setQuery] = useState('')
   const [detail, setDetail] = useState(null)
+  /* раскрытая карточка: на телефоне открыта максимум одна (тап = раскрыть/свернуть) */
+  const [openCard, setOpenCard] = useState(null)
+  /* смена фильтров сворачивает раскрытую карточку */
+  const resetOpen = () => setOpenCard(null)
 
   const visible = useMemo(() => {
     let list = ALL.filter((d) => cat === 'all' || d.category === cat)
@@ -362,6 +366,7 @@ export default function MenuPage() {
   }
 
   const readPct = Math.round((m.read.length / DISHES.length) * 100)
+  const toggleCard = (id) => setOpenCard((prev) => (prev === id ? null : id))
 
   return (
     <div className="mx-auto max-w-[1180px] px-4 pb-24 sm:px-6">
@@ -369,7 +374,7 @@ export default function MenuPage() {
         <SectionHead
           eyebrow="меню василича"
           title="Рецепты, которые делают тебя сильнее"
-          sub="Двадцать одно блюдо с составом, приготовлением, лэйкором и историей. Наведи на карточку — она раскроется."
+          sub="Двадцать одно блюдо с составом, приготовлением, лэйкором и историей. Наведи на карточку — она раскроется, на телефоне — нажми на неё."
           right={
             <div className="flex flex-wrap gap-2">
               <Chip className="border-crimson/45 text-crimson-hi"><Flame size={11} />{TOTAL_KCAL.toLocaleString('ru-RU')} ккал всего</Chip>
@@ -409,7 +414,7 @@ export default function MenuPage() {
             const on = cat === c.id
                      const count = c.id === 'all' ? ALL.length : ALL.filter((d) => d.category === c.id).length
             return (
-              <button key={c.id} onClick={() => { setCat(c.id); sfx('tap') }}
+              <button key={c.id} onClick={() => { setCat(c.id); resetOpen(); sfx('tap') }}
                 className={cn('surface rounded-lg p-3.5 text-left transition', on ? cn(b, g) : 'hover:border-plum/40')}>
                 <Icon size={18} className={on ? t : 'text-faint'} />
                 <div className={cn('mt-2.5 font-display text-[.82rem] font-extrabold', on ? t : 'text-text')}>{c.label}</div>
@@ -423,14 +428,14 @@ export default function MenuPage() {
         <Card className="mb-5 flex flex-wrap items-center gap-3 p-3">
           <div className="flex min-w-[190px] flex-1 items-center gap-2 rounded-md border border-line bg-ink/50 px-3">
             <Search size={15} className="shrink-0 text-faint" />
-            <input value={query} onChange={(e) => setQuery(e.target.value)}
+            <input value={query} onChange={(e) => { setQuery(e.target.value); resetOpen() }}
               placeholder="Поиск по названию, составу, лэйкору..."
               className="w-full bg-transparent py-2.5 text-[.85rem] outline-none placeholder:text-faint" />
-            {query && <button onClick={() => setQuery('')} aria-label="Очистить" className="text-faint hover:text-text"><X size={14} /></button>}
+            {query && <button onClick={() => { setQuery(''); resetOpen() }} aria-label="Очистить" className="text-faint hover:text-text"><X size={14} /></button>}
           </div>
           <div className="flex items-center gap-2 rounded-md border border-line bg-ink/50 px-2.5">
             <ArrowUpDown size={14} className="text-faint" />
-            <select value={m.sort} onChange={(e) => m.setSort(e.target.value)}
+            <select value={m.sort} onChange={(e) => { m.setSort(e.target.value); resetOpen() }}
               className="bg-transparent py-2.5 text-[.8rem] outline-none [&>option]:bg-panel">
               <option value="default">По подборке</option>
               <option value="title">По названию</option>
@@ -439,7 +444,7 @@ export default function MenuPage() {
               <option value="fast">Сначала быстрые</option>
             </select>
           </div>
-          <button onClick={() => { m.toggleFavOnly(); sfx('tap') }}
+          <button onClick={() => { m.toggleFavOnly(); resetOpen(); sfx('tap') }}
             className={cn('flex items-center gap-2 rounded-md border px-3 py-2.5 text-[.78rem] transition',
               m.favOnly ? 'border-rose/60 bg-rose/14 text-rose-hi' : 'border-line bg-raised text-muted hover:text-text')}>
             <Heart size={14} fill={m.favOnly ? 'currentColor' : 'none'} />
@@ -454,17 +459,18 @@ export default function MenuPage() {
         {visible.length === 0 ? (
           <Card className="p-10 text-center">
             <p className="text-[.9rem] text-muted">Ничего не нашлось.</p>
-            <Button variant="ghost" className="mt-4" onClick={() => { setQuery(''); setCat('all'); if (m.favOnly) m.toggleFavOnly() }}>
+            <Button variant="ghost" className="mt-4" onClick={() => { setQuery(''); setCat('all'); resetOpen(); if (m.favOnly) m.toggleFavOnly() }}>
               Сбросить фильтры
             </Button>
           </Card>
         ) : (
-          <div className="grid gap-5" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))' }}>
+          <div className="dish-grid">
             {visible.map((d, i) => (
               <motion.div key={d.id}
                 initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: Math.min(i, 10) * 0.035, duration: .4 }}>
-                <DishCard dish={d} onOpen={openDish} onStory={(x) => openDish(x, true)} />
+                <DishCard dish={d} onOpen={openDish} onStory={(x) => openDish(x, true)}
+                  open={openCard === d.id} onToggle={toggleCard} />
               </motion.div>
             ))}
           </div>
