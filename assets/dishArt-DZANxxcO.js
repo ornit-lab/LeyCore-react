@@ -1,0 +1,19 @@
+import{q as e}from"./index-DoNqenxT.js";var t=new Map,n=e=>{let t=0x811c9dc5;for(let n=0;n<e.length;n++)t^=e.charCodeAt(n),t=Math.imul(t,16777619);return Math.abs(t)};function r(r,i=`plate`){let a=r.id+i;if(t.has(a))return t.get(a);let o=e[r.category]||e.all,s=n(a),c=Array.from({length:6},(e,t)=>{let n=(s>>t*3)%360*Math.PI/180,r=26+(s>>t+2)%34;return{cx:160+Math.cos(n)*r,cy:132+Math.sin(n)*r*.62,rx:20+(s>>t*2)%22,ry:13+(s>>t+5)%14,o:.5+(s>>t)%40/100}}).map((e,t)=>`<ellipse cx="${e.cx.toFixed(1)}" cy="${e.cy.toFixed(1)}" rx="${e.rx}" ry="${e.ry}" fill="${t%2?o.hex:`#C1913F`}" opacity="${e.o.toFixed(2)}"/>`).join(``),l=[0,1,2].map(e=>{let t=128+e*32;return`<path d="M${t} 74 C${t-12} 58 ${t+12} 46 ${t} 30" stroke="#ECE6F2" stroke-opacity="0.16" stroke-width="2.5" fill="none" stroke-linecap="round"/>`}).join(``),u=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220">
+<defs>
+<radialGradient id="g" cx="50%" cy="42%" r="62%">
+<stop offset="0%" stop-color="${o.hex}" stop-opacity="0.55"/><stop offset="100%" stop-color="${o.hex}" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="p" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#2A2033"/><stop offset="100%" stop-color="#150F1E"/>
+</linearGradient>
+</defs>
+<rect width="320" height="220" fill="#120C1A"/>
+<rect width="320" height="220" fill="url(#g)"/>
+${l}
+<ellipse cx="160" cy="146" rx="104" ry="56" fill="url(#p)"/>
+<ellipse cx="160" cy="142" rx="104" ry="56" fill="none" stroke="${o.hex}" stroke-opacity="0.4" stroke-width="1.5"/>
+<ellipse cx="160" cy="140" rx="84" ry="43" fill="#0E0A14"/>
+${c}
+<ellipse cx="160" cy="140" rx="84" ry="43" fill="none" stroke="#ECE6F2" stroke-opacity="0.09"/>
+<path d="M0 196 H320" stroke="#ECE6F2" stroke-opacity="0.07"/>
+</svg>`,d=`data:image/svg+xml;utf8,`+encodeURIComponent(u);return t.set(a,d),d}function i(){return`data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20480%20300%22%3E%0A%3Cdefs%3E%0A%3CradialGradient%20id%3D%22a%22%20cx%3D%2230%25%22%20cy%3D%2226%25%22%20r%3D%2270%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%2393273A%22%20stop-opacity%3D%220.7%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2393273A%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%0A%3CradialGradient%20id%3D%22b%22%20cx%3D%2278%25%22%20cy%3D%2276%25%22%20r%3D%2266%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23C1913F%22%20stop-opacity%3D%220.55%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23C1913F%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%0A%3C%2Fdefs%3E%0A%3Crect%20width%3D%22480%22%20height%3D%22300%22%20fill%3D%22%23120C1A%22%2F%3E%0A%3Crect%20width%3D%22480%22%20height%3D%22300%22%20fill%3D%22url(%23a)%22%2F%3E%3Crect%20width%3D%22480%22%20height%3D%22300%22%20fill%3D%22url(%23b)%22%2F%3E%0A%3Cg%20stroke%3D%22%23ECE6F2%22%20stroke-opacity%3D%220.14%22%20stroke-width%3D%222%22%20fill%3D%22none%22%3E%0A%3Cpath%20d%3D%22M150%20214%20h180%20a10%2010%200%200%200%2010-10%20v-52%20H140%20v52%20a10%2010%200%200%200%2010%2010z%22%2F%3E%0A%3Cpath%20d%3D%22M340%20166%20h34%20a16%2016%200%200%201%200%2032%20h-34%22%2F%3E%0A%3Cpath%20d%3D%22M186%20132%20c-14-18%2012-28%200-46%22%2F%3E%3Cpath%20d%3D%22M240%20126%20c-14-20%2012-30%200-50%22%2F%3E%3Cpath%20d%3D%22M294%20132%20c-14-18%2012-28%200-46%22%2F%3E%0A%3C%2Fg%3E%0A%3Ccircle%20cx%3D%22240%22%20cy%3D%22196%22%20r%3D%2230%22%20fill%3D%22%23C1913F%22%20fill-opacity%3D%220.28%22%2F%3E%0A%3Ccircle%20cx%3D%22240%22%20cy%3D%22196%22%20r%3D%2214%22%20fill%3D%22%23C8628A%22%20fill-opacity%3D%220.5%22%2F%3E%0A%3Cpath%20d%3D%22M0%20262%20H480%22%20stroke%3D%22%23ECE6F2%22%20stroke-opacity%3D%220.08%22%2F%3E%0A%3C%2Fsvg%3E`}export{r as n,i as t};
