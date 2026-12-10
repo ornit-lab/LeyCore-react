@@ -225,7 +225,7 @@ export default function Shell({ children }) {
         <CoreLinks />
         <div className="hair my-5" />
         <ArcadeCluster />
-        <div className="mt-auto pt-6 font-mono text-[.62rem] tracking-wider text-faint/70 uppercase">leycore · v3.0 · social</div>
+        <div className="mt-auto pt-6 font-mono text-[.62rem] tracking-wider text-faint/70 uppercase">leycore · social</div>
       </aside>
 
       <AnimatePresence>
@@ -260,7 +260,7 @@ export default function Shell({ children }) {
       {!onTerra && (
         <footer className={cn('relative z-10 border-t border-line px-6 py-8 lg:pl-[290px]', barVisible && 'pb-28')}>
           <div className="flex flex-wrap items-center justify-between gap-3 font-mono text-[.68rem] text-faint">
-            <span>© 2026 LEYCORE — льющийся в сердце</span><span>сделано без фальши</span>
+            <span>© 2026 LEYCORE</span>
           </div>
         </footer>
       )}

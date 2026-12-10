@@ -1,51 +1,115 @@
-import { useState } from 'react'
+import { memo, useCallback, useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { toast } from 'sonner'
 import {
-  Coins, ScrollText, Crown, Palette, Check, Flame, Wind,
-  Swords, ArrowRight, Sparkles,
+  Coins, ScrollText, Crown, Palette, Check, Lock, Flame, Wind,
+  Swords, UtensilsCrossed, ArrowRight, Sparkles,
 } from 'lucide-react'
 import { useArcade } from '@/store/useArcade'
 import { useTheme, ownedThemeIds } from '@/store/useTheme'
 import { SHOP_RECIPES, SHOP_TITLES, SHOP_THEMES } from '@/data/shop'
 import { dishArt } from '@/lib/dishArt'
 import { sfxArcade } from '@/lib/arcadeAudio'
-import { Button, Card, Chip, SectionHead, Drawer } from '@/components/ui'
+import { Button, Card, Chip, SectionHead } from '@/components/ui'
 import { cn, sfx } from '@/lib/utils'
 import '@/features/arcade/arcade.css'
+import './shop.css'
 
 const TITLE_ICONS = { Flame, Wind, Coins, Crown, Swords }
-
-/* Картинка рецепта на витрине: файл из extraRecipes, при ошибке — процедурный арт */
-function RecipeArt({ recipe }) {
-  const [failed, setFailed] = useState(false)
-  return (
-    <img
-      src={failed || !recipe.image ? dishArt(recipe) : recipe.image}
-      alt={recipe.title}
-      loading="lazy" decoding="async"
-      onError={() => setFailed(true)}
-      className="aspect-[16/10] w-full rounded-lg border border-line object-cover"
-    />
-  )
-}
-
 const TABS = [
   { id: 'recipes', label: 'Рецепты', icon: ScrollText, count: SHOP_RECIPES.length },
   { id: 'titles', label: 'Титулы', icon: Crown, count: SHOP_TITLES.length },
   { id: 'themes', label: 'Темы', icon: Palette, count: SHOP_THEMES.length },
 ]
 
+const RecipeArt = memo(function RecipeArt({ recipe, owned }) {
+  const [src, setSrc] = useState(recipe.image || dishArt(recipe))
+  useEffect(() => { setSrc(recipe.image || dishArt(recipe)) }, [recipe.id, recipe.image])
+  return (
+    <img
+      src={src}
+      alt={owned ? recipe.title : 'Запечатанный рецепт'}
+      loading="lazy"
+      decoding="async"
+      onError={() => setSrc(dishArt(recipe))}
+    />
+  )
+})
+
+const RecipeTile = memo(function RecipeTile({ recipe, owned, chips, index, fresh, onBuy, onOpen }) {
+  const shortfall = Math.max(0, recipe.price - chips)
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: Math.min(index, 8) * 0.05, duration: .4 }}
+    >
+      <div className={cn('shop-card', !owned && 'is-sealed', fresh && 'shop-reveal')}>
+        <div className="shop-art">
+          <RecipeArt recipe={recipe} owned={owned} />
+          {owned ? (
+            <span className="shop-owned-tag"><Check size={10} /> куплено</span>
+          ) : (
+            <>
+              <span className="shop-sealed-tag"><Lock size={10} /> запечатано</span>
+              <div className="shop-seal">
+                <span className="shop-seal-glow" />
+                <span className="shop-seal-ring" />
+                <span className="shop-seal-ring inner" />
+                <span className="shop-seal-core"><Lock size={20} /></span>
+              </div>
+            </>
+          )}
+        </div>
+
+        {owned ? (
+          <>
+            <div className="flex flex-1 flex-col p-4">
+              <div className="flex items-center justify-between gap-2">
+                <Chip className="border-crimson/45 text-crimson-hi"><Flame size={11} />{recipe.kcal} ккал</Chip>
+                <span className="font-mono text-[.64rem] text-faint">{recipe.protein} г белка</span>
+              </div>
+              <h3 className="mt-3 font-display text-[1rem] leading-snug font-extrabold">{recipe.title}</h3>
+              <p className="mt-2 flex-1 text-[.8rem] leading-relaxed text-muted">{recipe.laykor}</p>
+            </div>
+            <div className="shop-price-plate">
+              <span className="flex items-center gap-1.5 font-mono text-[.66rem] text-ok">
+                <Check size={12} /> в твоём меню
+              </span>
+              <Button variant="ghost" className="!py-2 !text-[.72rem]" onClick={onOpen}>
+                <UtensilsCrossed size={13} /> Открыть
+              </Button>
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="shop-price-plate">
+              <span className="shop-price">{recipe.price}<small>фишек</small></span>
+              <Button variant="brass" className="!py-2 !text-[.72rem]" disabled={shortfall > 0} onClick={onBuy}>
+                <Coins size={13} /> Купить
+              </Button>
+            </div>
+            {shortfall > 0 && <div className="shop-shortfall">не хватает {shortfall} фишек</div>}
+          </>
+        )}
+      </div>
+    </motion.div>
+  )
+})
+
 export default function ShopPage() {
   const arc = useArcade()
   const theme = useTheme()
   const navigate = useNavigate()
   const [tab, setTab] = useState('recipes')
-  const [detail, setDetail] = useState(null)
+  const [fresh, setFresh] = useState('')
+  const freshTimer = useRef(null)
   const owned = ownedThemeIds()
 
-  const buy = (cost, grant, label) => {
+  useEffect(() => () => clearTimeout(freshTimer.current), [])
+
+  const buy = useCallback((cost, grant, label) => {
     if (!useArcade.getState().spend(cost)) {
       sfxArcade.lose()
       toast.error('Не хватает фишек', { description: `Нужно ${cost}. Крути казино или играй в аркады.` })
@@ -54,7 +118,26 @@ export default function ShopPage() {
     grant()
     sfxArcade.jackpot()
     toast.success(label, { description: `−${cost} фишек. Уже в профиле.` })
-  }
+  }, [])
+
+  const buyRecipe = useCallback((r) => {
+    if (!useArcade.getState().spend(r.price)) {
+      sfxArcade.lose()
+      toast.error('Не хватает фишек', { description: `Нужно ${r.price}. Крути казино или играй в аркады.` })
+      return
+    }
+    useArcade.getState().grantRecipe(r.id)
+    setFresh(r.id)
+    clearTimeout(freshTimer.current)
+    freshTimer.current = setTimeout(() => setFresh(''), 900)
+    sfxArcade.jackpot()
+    toast.success(`Рецепт «${r.title}» открыт`, {
+      description: `−${r.price} фишек. Состав, приготовление и история теперь в Меню Василича.`,
+    })
+  }, [])
+
+  const openInMenu = useCallback(() => { sfx('open'); navigate('/menu') }, [navigate])
+  const ownedRecipes = SHOP_RECIPES.filter((r) => arc.recipes.includes(r.id)).length
 
   return (
     <div className="mx-auto max-w-[1180px] px-4 pb-24 sm:px-6">
@@ -62,7 +145,7 @@ export default function ShopPage() {
         <SectionHead
           eyebrow="магазин василича"
           title="Трать фишки на то, что останется"
-          sub="Секретные рецепты уходят в Меню, титулы — в профиль, темы перекрашивают весь сайт целиком."
+          sub="Рецепты запечатаны до покупки — на витрине только фото и цена. Титулы уходят в профиль, темы перекрашивают весь сайт."
           right={
             <div className="arc-chip-hud">
               <Coins size={22} className="text-brass-hi" />
@@ -103,56 +186,49 @@ export default function ShopPage() {
         </div>
 
         {tab === 'recipes' && (
-          <div className="grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 sm:gap-4 lg:grid-cols-3">
-            {SHOP_RECIPES.map((r, i) => {
-              const has = arc.recipes.includes(r.id)
-              return (
-                <motion.div key={r.id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}>
-                  <Card className="flex h-full flex-col p-2.5 sm:p-4">
-                    <RecipeArt recipe={r} />
-                    <div className="mt-2.5 flex items-center justify-between gap-2 sm:mt-3">
-                      <Chip className="border-crimson/45 text-crimson-hi"><Flame size={11} />{r.kcal} ккал</Chip>
-                      <span className="font-mono text-[.62rem] text-faint sm:text-[.66rem]">{r.protein} г белка</span>
-                    </div>
-                    <h3 className="mt-2 font-display text-[.88rem] leading-snug font-extrabold sm:mt-3 sm:text-[1rem]">{r.title}</h3>
-                    <p className="mt-1.5 flex-1 text-[.74rem] leading-relaxed text-muted sm:mt-2 sm:text-[.8rem]">{r.laykor}</p>
-                    <button onClick={() => { sfx('open'); setDetail(r) }}
-                      className="mt-2.5 flex items-center gap-1.5 font-mono text-[.64rem] text-plum-hi transition hover:gap-2.5 sm:mt-3 sm:text-[.68rem]">
-                      состав и история <ArrowRight size={12} />
-                    </button>
-                    {has ? (
-                      <Button variant="ghost" className="mt-2.5 w-full !py-1.5 !text-[.7rem] sm:mt-3 sm:!py-2 sm:!text-[.74rem]" onClick={() => navigate('/menu')}>
-                        <Check size={14} /> В меню
-                      </Button>
-                    ) : (
-                      <Button variant="brass" className="mt-2.5 w-full !py-1.5 !text-[.7rem] sm:mt-3 sm:!py-2 sm:!text-[.74rem]" disabled={arc.chips < r.price}
-                        onClick={() => buy(r.price, () => useArcade.getState().grantRecipe(r.id), `Рецепт «${r.title}» куплен`)}>
-                        <Coins size={14} /> {r.price} фишек
-                      </Button>
-                    )}
-                  </Card>
-                </motion.div>
-              )
-            })}
-          </div>
+          <>
+            <div className="mb-4 flex flex-wrap items-center gap-3 rounded-lg border border-line bg-ink/40 px-4 py-3">
+              <Lock size={15} className="shrink-0 text-brass-hi" />
+              <p className="min-w-[200px] flex-1 text-[.8rem] leading-relaxed text-muted">
+                Состав, приготовление, лэйкор и история открываются только после покупки — и живут в Меню Василича.
+              </p>
+              <Chip className="border-ok/45 text-ok">
+                <Check size={11} />{ownedRecipes} / {SHOP_RECIPES.length} открыто
+              </Chip>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {SHOP_RECIPES.map((r, i) => (
+                <RecipeTile
+                  key={r.id}
+                  recipe={r}
+                  index={i}
+                  owned={arc.recipes.includes(r.id)}
+                  chips={arc.chips}
+                  fresh={fresh === r.id}
+                  onBuy={() => buyRecipe(r)}
+                  onOpen={openInMenu}
+                />
+              ))}
+            </div>
+          </>
         )}
 
         {tab === 'titles' && (
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2">
             {SHOP_TITLES.map((t, i) => {
               const has = arc.titles.includes(t.id)
               const active = arc.activeTitle === t.id
               const Icon = TITLE_ICONS[t.icon] || Crown
               return (
                 <motion.div key={t.id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}>
-                  <Card className="flex items-center gap-3 p-3 sm:gap-4 sm:p-4">
-                    <span className={cn('lava-icon grid size-11 shrink-0 place-items-center rounded-lg border sm:size-12',
+                  <Card className="flex items-center gap-4 p-4">
+                    <span className={cn('grid size-12 shrink-0 place-items-center rounded-lg border',
                       has ? 'border-brass/50 bg-brass/12 text-brass-hi' : 'border-line bg-raised text-faint')}>
                       <Icon size={20} />
                     </span>
                     <div className="min-w-0 flex-1">
-                      <div className="lava-title font-display text-[.88rem] leading-tight font-extrabold sm:text-[.9rem]">{t.id}</div>
-                      <div className="mt-1 text-[.72rem] text-faint sm:text-[.76rem]">{t.desc}</div>
+                      <div className="font-display text-[.9rem] font-extrabold">{t.id}</div>
+                      <div className="mt-1 text-[.76rem] text-faint">{t.desc}</div>
                     </div>
                     {has ? (
                       <Button variant={active ? 'ghost' : 'brass'} className="!py-2 !text-[.72rem]" disabled={active}
@@ -161,7 +237,10 @@ export default function ShopPage() {
                       </Button>
                     ) : (
                       <Button variant="brass" className="!py-2 !text-[.72rem]" disabled={arc.chips < t.price}
-                        onClick={() => buy(t.price, () => { useArcade.getState().grantTitle(t.id); useArcade.getState().setActiveTitle(t.id) }, `Титул «${t.id}» куплен`)}>
+                        onClick={() => buy(t.price, () => {
+                          useArcade.getState().grantTitle(t.id)
+                          useArcade.getState().setActiveTitle(t.id)
+                        }, `Титул «${t.id}» куплен`)}>
                         <Coins size={13} /> {t.price}
                       </Button>
                     )}
@@ -173,7 +252,7 @@ export default function ShopPage() {
         )}
 
         {tab === 'themes' && (
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2">
             {SHOP_THEMES.map((t, i) => {
               const has = owned.has(t.id)
               const active = theme.active === t.id
@@ -200,7 +279,10 @@ export default function ShopPage() {
                       </Button>
                     ) : (
                       <Button variant="brass" className="mt-3 w-full !py-2 !text-[.74rem]" disabled={arc.chips < t.price}
-                        onClick={() => buy(t.price, () => { useArcade.getState().grantTheme(t.id); setTimeout(() => useTheme.getState().setActive(t.id), 40) }, `Тема «${t.name}» куплена и применена`)}>
+                        onClick={() => buy(t.price, () => {
+                          useArcade.getState().grantTheme(t.id)
+                          setTimeout(() => useTheme.getState().setActive(t.id), 40)
+                        }, `Тема «${t.name}» куплена и применена`)}>
                         <Coins size={14} /> {t.price} фишек
                       </Button>
                     )}
@@ -211,10 +293,6 @@ export default function ShopPage() {
           </div>
         )}
       </section>
-
-      <Drawer open={!!detail} onClose={() => { setDetail(null); sfx('close') }} eyebrow="Рецепт из магазина" title={detail?.title || ''}>
-        {detail ? `СОСТАВ\n${detail.composition}\n\nПРИГОТОВЛЕНИЕ\n${detail.cooking}\n\nЛЭЙКОР\n${detail.laykor}\n\nИСТОРИЯ\n${detail.story}` : ''}
-      </Drawer>
     </div>
   )
 }

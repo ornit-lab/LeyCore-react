@@ -314,7 +314,7 @@ export default function CasinoGame() {
                 <motion.div key="idle" initial={{ opacity: 0 }} animate={{ opacity: 1 }}
                   className="arc-bobnit flex h-full items-center gap-3 p-4">
                   <p className="text-[.82rem] leading-relaxed text-muted">
-                    «Крути, царь. Казино не обманывает — казино проверяет твою карму на прочность.»
+                    «Крути. Казино не обманывает - казино проверяет твою карму на прочность»
                   </p>
                 </motion.div>
               )}
