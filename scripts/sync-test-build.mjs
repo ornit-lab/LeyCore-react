@@ -25,3 +25,15 @@ await esbuild.build({
   define: { 'import.meta.env.BASE_URL': '"/"', 'import.meta.env.DEV': 'false' },
   logLevel: 'silent',
 })
+
+/* Стор аркады отдельным бандлом — для scripts/arcade-test.mjs (покупки бустеров и кликер-пасс) */
+await esbuild.build({
+  entryPoints: [path.join(root, 'src/store/useArcade.js')],
+  bundle: true,
+  format: 'esm',
+  platform: 'browser',
+  outfile: path.join(root, 'scripts/.arcade-bundle.mjs'),
+  plugins: [alias],
+  define: { 'import.meta.env.BASE_URL': '"/"', 'import.meta.env.DEV': 'false' },
+  logLevel: 'silent',
+})

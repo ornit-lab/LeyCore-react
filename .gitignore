@@ -12,6 +12,7 @@ dist
 dist-ssr
 *.local
 scripts/.sync-bundle.mjs
+scripts/.arcade-bundle.mjs
 
 # Editor directories and files
 .vscode/*

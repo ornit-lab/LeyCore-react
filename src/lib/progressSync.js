@@ -47,6 +47,44 @@ const uniq = (a, b) => sortVals([...new Set([...arr(a), ...arr(b)])])
 const hi = (a, b) => Math.max(num(a), num(b))
 const any = (a, b) => Boolean(a || b)
 
+/**
+ * Клики — тратящаяся валюта (бустеры), поэтому нельзя сливать баланс через max:
+ * иначе сервер вернёт потраченное. Храним две монотонные величины:
+ *   clickerSpent — сколько всего потрачено;
+ *   earned = clickerCount + clickerSpent — сколько всего заработано (идёт в лидерборд).
+ * Баланс после слияния = max(earned) - max(spent).
+ */
+const clickerEarned = (a) => {
+  const arc = obj(a)
+  return num(arc.clickerCount) + num(arc.clickerSpent)
+}
+
+const BOOSTER_DEFAULTS = { membrane: 0, enzyme: 0, crit: 0, parasite: false }
+
+/** Уровни бустеров — покупка за клики, поэтому не откатываем их к нулю на новом устройстве. */
+function mergeBoosters(a, b) {
+  const x = { ...BOOSTER_DEFAULTS, ...obj(a) }
+  const y = { ...BOOSTER_DEFAULTS, ...obj(b) }
+  return {
+    membrane: Math.max(num(x.membrane), num(y.membrane)),
+    enzyme: Math.max(num(x.enzyme), num(y.enzyme)),
+    crit: Math.max(num(x.crit), num(y.crit)),
+    parasite: x.parasite === true || y.parasite === true,
+  }
+}
+
+/**
+ * Переход во второе измерение сбрасывает бустеры, поэтому при расхождении флага
+ * доверяем «продвинутой» стороне: иначе max-слияние вернуло бы сброшенные уровни.
+ */
+function mergeBoosterLevels(la, ra) {
+  const lSecond = Boolean(la.secondDimensionUnlocked)
+  const rSecond = Boolean(ra.secondDimensionUnlocked)
+  if (lSecond && !rSecond) return { ...BOOSTER_DEFAULTS, ...obj(la.boosterLevels) }
+  if (rSecond && !lSecond) return { ...BOOSTER_DEFAULTS, ...obj(ra.boosterLevels) }
+  return mergeBoosters(la.boosterLevels, ra.boosterLevels)
+}
+
 /** Каноническая подпись: jsonb в Postgres не сохраняет порядок ключей, поэтому ключи сортируем. */
 function canon(v) {
   if (Array.isArray(v)) return `[${v.map(canon).join(',')}]`
@@ -122,7 +160,13 @@ const BLANK = {
   arcade: {
     chips: 25, junk: 0, spins: 0, lastClaimAt: 0, achievements: [], crossClaimed: [],
     titles: ['Гость Царства'], activeTitle: 'Гость Царства', themes: [], recipes: [],
-    history: [], clickerCount: 0, clickerClaimed: [], flappyBest: 0, mgbCooked: 0, mgbCooldownUntil: 0,
+    history: [], clickerCount: 0, clickerClaimed: [], clickerSpent: 0, flappyBest: 0, mgbCooked: 0, mgbCooldownUntil: 0,
+    secondDimensionUnlocked: false,
+    secondDimIntroSeen: false,
+boosterLevels: { membrane: 0, enzyme: 0, crit: 0, parasite: false },
+streak: 0,
+lastClickTime: 0,
+lastOnlineAt: 0,
   },
   leykostaz: { opened: [], celebrated: false, recent: [] },
   menu: { favorites: [], votes: {}, read: [], chefCelebrated: false },
@@ -154,8 +198,15 @@ export function snapshot() {
       themes: arr(a.themes), recipes: arr(a.recipes),
       history: arr(a.history).slice(0, 10),
       clickerCount: num(a.clickerCount), clickerClaimed: arr(a.clickerClaimed),
+      clickerSpent: num(a.clickerSpent),
       flappyBest: num(a.flappyBest), mgbCooked: num(a.mgbCooked),
       mgbCooldownUntil: num(a.mgbCooldownUntil),
+      secondDimensionUnlocked: Boolean(a.secondDimensionUnlocked),
+      secondDimIntroSeen: Boolean(a.secondDimIntroSeen),
+boosterLevels: obj(a.boosterLevels),
+streak: num(a.streak),
+lastClickTime: num(a.lastClickTime),
+lastOnlineAt: num(a.lastOnlineAt),
     },
     leykostaz: {
       opened: arr(l.opened), celebrated: Boolean(l.celebrated),
@@ -244,8 +295,15 @@ export function merge(local, remote) {
       themes: uniq(la.themes, ra.themes),
       recipes: uniq(la.recipes, ra.recipes),
       history: mergeHistory(la.history, ra.history),
-      clickerCount: hi(la.clickerCount, ra.clickerCount),
+      clickerCount: Math.max(0, hi(clickerEarned(la), clickerEarned(ra)) - hi(la.clickerSpent, ra.clickerSpent)),
+      clickerSpent: hi(la.clickerSpent, ra.clickerSpent),
       clickerClaimed: uniq(la.clickerClaimed, ra.clickerClaimed),
+      secondDimensionUnlocked: any(la.secondDimensionUnlocked, ra.secondDimensionUnlocked),
+      secondDimIntroSeen: any(la.secondDimIntroSeen, ra.secondDimIntroSeen),
+boosterLevels: mergeBoosterLevels(la, ra),
+streak: hi(la.streak, ra.streak),
+lastClickTime: hi(la.lastClickTime, ra.lastClickTime),
+lastOnlineAt: hi(la.lastOnlineAt, ra.lastOnlineAt),
       flappyBest: hi(la.flappyBest, ra.flappyBest),
       mgbCooked: hi(la.mgbCooked, ra.mgbCooked),
       mgbCooldownUntil: hi(la.mgbCooldownUntil, ra.mgbCooldownUntil),
@@ -309,6 +367,13 @@ export function apply(p) {
     history: arr(a.history),
     clickerCount: num(a.clickerCount, curA.clickerCount),
     clickerClaimed: arr(a.clickerClaimed),
+    clickerSpent: num(a.clickerSpent, curA.clickerSpent),
+    secondDimensionUnlocked: Boolean(a.secondDimensionUnlocked),
+    secondDimIntroSeen: Boolean(a.secondDimIntroSeen) || Boolean(curA.secondDimIntroSeen),
+boosterLevels: { ...curA.boosterLevels, ...obj(a.boosterLevels) },
+streak: num(a.streak, curA.streak),
+lastClickTime: num(a.lastClickTime, curA.lastClickTime),
+lastOnlineAt: num(a.lastOnlineAt, curA.lastOnlineAt),
     flappyBest: num(a.flappyBest, curA.flappyBest),
     mgbCooked: num(a.mgbCooked, curA.mgbCooked),
     mgbCooldownUntil: num(a.mgbCooldownUntil, curA.mgbCooldownUntil),
@@ -369,7 +434,7 @@ export function summaryOf(p) {
     menuRead: arr(m.read).length,
     vaultRead: arr(v.read).length,
     dictSeen: arr(d.seen).length,
-    clicker: num(a.clickerCount),
+    clicker: clickerEarned(a),
     flappy: num(a.flappyBest),
     mgb: num(a.mgbCooked),
     chips: num(a.chips),
@@ -385,7 +450,8 @@ function withStatsFloor(local, stats) {
   if (!stats || typeof stats !== 'object') return local
   const out = { ...local, arcade: { ...local.arcade } }
   out.arcade.chips = hi(out.arcade.chips, stats.chips)
-  out.arcade.clickerCount = hi(out.arcade.clickerCount, stats.clicker)
+  // stats.clicker — это «заработано за всё время», поэтому поднимаем earned, а не баланс
+  out.arcade.clickerCount = Math.max(0, hi(clickerEarned(out.arcade), stats.clicker) - num(out.arcade.clickerSpent))
   out.arcade.flappyBest = hi(out.arcade.flappyBest, stats.flappy)
   out.arcade.mgbCooked = hi(out.arcade.mgbCooked, stats.mgb)
   return out

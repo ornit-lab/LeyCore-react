@@ -685,7 +685,7 @@ function Panel() {
                 <BobnitAvatar size={42} />
                 <span className="min-w-0 flex-1">
                   <span className="msgr-nm block">Бобнит</span>
-                  <span className="msgr-pv block">AI-надзиратель · всегда на связи</span>
+                  <span className="msgr-pv block">Всегда на связи</span>
                 </span>
               </button>
               {chatsQ.isLoading && <div className="msgr-empty !py-6"><Loader2 size={18} className="mx-auto animate-spin" /></div>}
@@ -732,7 +732,7 @@ function Panel() {
                   <span className="min-w-0">
                     <span className="block truncate font-display text-[.88rem] font-extrabold text-text">{isBot ? 'Бобнит' : chat?.title || 'Диалог'}</span>
                     <span className={cn('block truncate font-mono text-[.6rem]', isBot || chat?.peer?.is_online ? 'text-ok' : 'text-faint')}>
-                      {isBot ? 'AI · отвечает через модель' : chat?.peer?.is_online ? 'в сети' : chat?.kind === 'group' ? `${chat.members.length + 1} участника` : 'не в сети'}
+                      {isBot ? 'AI' : chat?.peer?.is_online ? 'в сети' : chat?.kind === 'group' ? `${chat.members.length + 1} участника` : 'не в сети'}
                     </span>
                   </span>
                 </button>

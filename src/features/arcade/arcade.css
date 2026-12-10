@@ -215,3 +215,169 @@
   .lava-title { animation: none; }
   .lava-icon::after { animation: none; opacity: .6; }
 }
+
+/* === РЕВОРК БОБНИТА: Шкала-капсула с градиентом === */
+.arc-hunger-meter {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 12px;
+  height: 280px;
+  border-radius: 99px;
+  overflow: visible;
+  border: 1.5px solid rgb(255 255 255 / 0.2);
+  background: rgb(10 7 16 / 0.7);
+  backdrop-filter: blur(6px);
+  box-shadow: 
+    0 0 20px rgb(0 0 0 / 0.6), 
+    inset 0 0 8px rgb(0 0 0 / 0.5),
+    0 0 0 1px rgb(255 255 255 / 0.05);
+  z-index: 10;
+}
+
+/* Градиент внутри капсулы */
+.arc-hunger-gradient {
+  position: absolute;
+  inset: 2px;
+  border-radius: 99px;
+  background: linear-gradient(
+    to top,
+    #00FF88 0%,      /* Ярко-зелёный снизу */
+    #88FF00 25%,     /* Лайм */
+    #FFE44D 50%,     /* Тёплый жёлтый */
+    #FFB800 70%,     /* Оранжевый */
+    #FF4444 90%,     /* Насыщенный красный */
+    #CC0000 100%     /* Тёмно-красный наверху */
+  );
+  opacity: 0.85;
+  transition: opacity 0.3s ease;
+}
+
+/* При низкой серии — градиент тусклее */
+.arc-hunger-meter:not(.is-hot) .arc-hunger-gradient {
+  opacity: 0.6;
+}
+
+/* При максимальной серии — градиент яркий */
+.arc-hunger-meter.is-max .arc-hunger-gradient {
+  opacity: 1;
+  animation: hungerPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes hungerPulse {
+  0%, 100% { opacity: 0.9; }
+  50% { opacity: 1; }
+}
+
+/* Засечки */
+.arc-hunger-tick {
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  height: 1px;
+  background: rgb(255 255 255 / 0.3);
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* Стрелка-указатель */
+.arc-hunger-needle {
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  height: 4px;
+  background: #FFFFFF;
+  border-radius: 2px;
+  box-shadow: 
+    0 0 10px rgb(255 255 255 / 0.9), 
+    0 0 20px rgb(255 255 255 / 0.5),
+    0 0 30px currentColor;
+  transition: 
+    /* без overshoot: раньше cubic-bezier(...,1.56,...) давал «прыжок» на каждом клике */
+    bottom 0.25s ease-out,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+  z-index: 11;
+}
+
+/* Треугольная стрелка справа */
+.arc-hunger-arrow {
+  position: absolute;
+  right: -12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-top: 7px solid transparent;
+  border-bottom: 7px solid transparent;
+  border-left: 12px solid #FFFFFF;
+  filter: drop-shadow(0 0 8px currentColor);
+  transition: border-left-color 0.3s ease;
+}
+
+/* Шлейф движения */
+.arc-hunger-trail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 20px;
+  background: linear-gradient(to bottom, currentColor, transparent);
+  opacity: 0.4;
+  mask-image: linear-gradient(to bottom, black, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, black, transparent);
+  pointer-events: none;
+}
+
+/* Цвета стрелки по зонам */
+.arc-hunger-needle.in-green {
+  background: #00FF88;
+  color: #00FF88;
+  box-shadow: 
+    0 0 10px rgb(0 255 136 / 0.9), 
+    0 0 20px rgb(0 255 136 / 0.5),
+    0 0 30px rgb(0 255 136 / 0.3);
+}
+.arc-hunger-needle.in-green .arc-hunger-arrow {
+  border-left-color: #00FF88;
+}
+
+.arc-hunger-needle.in-yellow {
+  background: #FFE44D;
+  color: #FFE44D;
+  box-shadow: 
+    0 0 10px rgb(255 228 77 / 0.9), 
+    0 0 20px rgb(255 228 77 / 0.5),
+    0 0 30px rgb(255 228 77 / 0.3);
+}
+.arc-hunger-needle.in-yellow .arc-hunger-arrow {
+  border-left-color: #FFE44D;
+}
+
+.arc-hunger-needle.in-red {
+  background: #FF4444;
+  color: #FF4444;
+  box-shadow: 
+    0 0 10px rgb(255 68 68 / 0.9), 
+    0 0 20px rgb(255 68 68 / 0.5),
+    0 0 30px rgb(255 68 68 / 0.3);
+  animation: needlePulse 0.8s ease-in-out infinite;
+}
+.arc-hunger-needle.in-red .arc-hunger-arrow {
+  border-left-color: #FF4444;
+}
+
+@keyframes needlePulse {
+  0%, 100% { 
+    box-shadow: 
+      0 0 10px rgb(255 68 68 / 0.9), 
+      0 0 20px rgb(255 68 68 / 0.5);
+  }
+  50% { 
+    box-shadow: 
+      0 0 15px rgb(255 68 68 / 1), 
+      0 0 30px rgb(255 68 68 / 0.7),
+      0 0 45px rgb(255 68 68 / 0.4);
+  }
+}

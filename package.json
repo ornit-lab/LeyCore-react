@@ -8,6 +8,8 @@
     "build": "vite build",
     "lint": "eslint .",
     "test:sync": "node scripts/sync-test-build.mjs && node scripts/sync-test.mjs",
+    "test:arcade": "node scripts/sync-test-build.mjs && node scripts/arcade-test.mjs",
+    "test": "npm run test:sync && node scripts/arcade-test.mjs",
     "preview": "vite preview",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d dist"

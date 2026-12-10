@@ -83,6 +83,52 @@ eq('union стабилен при обратном порядке', [R.arcade.ac
   [M.arcade.achievements, M.leykostaz.opened, M.menu.favorites, M.player.moodsHeard, M.terracore.places])
 eq('активный титул стабилен при обратном порядке', R.arcade.activeTitle, M.arcade.activeTitle)
 
+/* 1в. кликер — тратящаяся валюта: покупка бустеров не откатывается слиянием */
+{
+  // 1234 заработано, 734 из них потрачено на бустеры → на балансе 500
+  const bought = { ...A, arcade: { ...A.arcade, clickerCount: 500, clickerSpent: 734 } }
+  const BM = merge(bought, A)
+  eq('кликер: потраченное не воскрешает баланс', BM.arcade.clickerCount, 500)
+  eq('кликер: счётчик трат сохраняется', BM.arcade.clickerSpent, 734)
+  eq('кликер: в сводке — «заработано за всё время»', summaryOf(BM).clicker, 1234)
+
+  // другое устройство заработало больше: баланс = max(earned) − max(spent)
+  const richer = { ...A, arcade: { ...A.arcade, clickerCount: 2000, clickerSpent: 0 } }
+  eq('кликер: новый заработок учитывает прошлые траты', merge(richer, bought).arcade.clickerCount, 2000 - 734)
+  // обратный порядок аргументов даёт тот же результат
+  eq('кликер: слияние симметрично', merge(bought, richer).arcade.clickerCount, 2000 - 734)
+}
+
+/* 1г. бустеры: купленные уровни не теряются на новом устройстве и не воскресают после сброса */
+{
+  const leveled = {
+    ...A,
+    arcade: { ...A.arcade, boosterLevels: { membrane: 2, enzyme: 1, crit: 0, parasite: true } },
+  }
+  eq('бустеры: уровни по максимуму', merge(leveled, B).arcade.boosterLevels,
+    { membrane: 2, enzyme: 1, crit: 0, parasite: true })
+
+  // устройство уже перешло во второе измерение → бустеры сброшены
+  const advanced = {
+    ...A,
+    arcade: {
+      ...A.arcade, secondDimensionUnlocked: true,
+      boosterLevels: { membrane: 0, enzyme: 0, crit: 0, parasite: false },
+    },
+  }
+  eq('бустеры: сброс после перехода не воскресает', merge(advanced, leveled).arcade.boosterLevels,
+    { membrane: 0, enzyme: 0, crit: 0, parasite: false })
+  eq('бустеры: сброс не зависит от порядка аргументов', merge(leveled, advanced).arcade.boosterLevels,
+    { membrane: 0, enzyme: 0, crit: 0, parasite: false })
+}
+
+/* 1д. вступление во второе измерение показываем один раз (OR по устройствам) */
+{
+  const introSeen = { ...A, arcade: { ...A.arcade, secondDimIntroSeen: true } }
+  eq('интро 2-го измерения: OR', merge(B, introSeen).arcade.secondDimIntroSeen, true)
+  eq('интро 2-го измерения: по умолчанию false', merge(A, B).arcade.secondDimIntroSeen, false)
+}
+
 /* 2. повторное слияние идемпотентно */
 eq('merge идемпотентен', merge(M, A).arcade.chips, M.arcade.chips)
 eq('merge с пустым remote возвращает local', merge(B, null), B)
@@ -109,6 +155,8 @@ eq('apply: определения', S.leykostaz.opened, ['d1', 'd2', 'd3'])
 eq('apply: словарь', S.dict.seen, ['ещё', 'слово'])
 eq('apply: terracore места', S.terracore.places, { d1: [0, 1, 2], d2: [0] })
 eq('apply: активный титул', S.arcade.activeTitle, 'Титан')
+eq('apply: потраченные клики', S.arcade.clickerSpent, 0)
+eq('apply: интро 2-го измерения', S.arcade.secondDimIntroSeen, false)
 eq('apply: сводка совпадает с merged', summaryOf(S), summaryOf(M))
 
 /* 6. «пустой» снимок для чужого аккаунта действительно обнуляет прогресс */
