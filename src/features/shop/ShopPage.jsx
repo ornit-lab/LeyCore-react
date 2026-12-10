@@ -36,11 +36,13 @@ const RecipeArt = memo(function RecipeArt({ recipe, owned }) {
     />
   )
 })
-
 const RecipeTile = memo(function RecipeTile({ recipe, owned, chips, index, fresh, onBuy, onOpen }) {
   const shortfall = Math.max(0, recipe.price - chips)
+  const note = !owned && shortfall > 0 ? `не хватает ${shortfall} фишек` : ''
+
   return (
     <motion.div
+      className="h-full"
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: Math.min(index, 8) * 0.05, duration: .4 }}
@@ -63,36 +65,36 @@ const RecipeTile = memo(function RecipeTile({ recipe, owned, chips, index, fresh
           )}
         </div>
 
-        {owned ? (
-          <>
-            <div className="flex flex-1 flex-col p-4">
-              <div className="flex items-center justify-between gap-2">
-                <Chip className="border-crimson/45 text-crimson-hi"><Flame size={11} />{recipe.kcal} ккал</Chip>
-                <span className="font-mono text-[.64rem] text-faint">{recipe.protein} г белка</span>
-              </div>
-              <h3 className="mt-3 font-display text-[1rem] leading-snug font-extrabold">{recipe.title}</h3>
-              <p className="mt-2 flex-1 text-[.8rem] leading-relaxed text-muted">{recipe.laykor}</p>
+        {owned && (
+          <div className="shop-card-body">
+            <div className="flex items-center justify-between gap-2">
+              <Chip className="border-crimson/45 text-crimson-hi"><Flame size={11} />{recipe.kcal} ккал</Chip>
+              <span className="font-mono text-[.64rem] text-faint">{recipe.protein} г белка</span>
             </div>
-            <div className="shop-price-plate">
-              <span className="flex items-center gap-1.5 font-mono text-[.66rem] text-ok">
-                <Check size={12} /> в твоём меню
-              </span>
-              <Button variant="ghost" className="!py-2 !text-[.72rem]" onClick={onOpen}>
+            <h3 className="mt-3 font-display text-[1rem] leading-snug font-extrabold">{recipe.title}</h3>
+            <p className="mt-2 line-clamp-3 text-[.8rem] leading-relaxed text-muted">{recipe.laykor}</p>
+          </div>
+        )}
+
+        <div className="shop-card-foot">
+          <div className="shop-price-plate">
+            {owned ? (
+              <Button variant="ghost" className="w-full !py-2 !text-[.74rem]" onClick={onOpen}>
                 <UtensilsCrossed size={13} /> Открыть
               </Button>
-            </div>
-          </>
-        ) : (
-          <>
-            <div className="shop-price-plate">
-              <span className="shop-price">{recipe.price}<small>фишек</small></span>
-              <Button variant="brass" className="!py-2 !text-[.72rem]" disabled={shortfall > 0} onClick={onBuy}>
-                <Coins size={13} /> Купить
-              </Button>
-            </div>
-            {shortfall > 0 && <div className="shop-shortfall">не хватает {shortfall} фишек</div>}
-          </>
-        )}
+            ) : (
+              <>
+                <span className="shop-price">{recipe.price}<small>фишек</small></span>
+                <Button variant="brass" className="!py-2 !text-[.74rem]" disabled={shortfall > 0} onClick={onBuy}>
+                  <Coins size={13} /> Купить
+                </Button>
+              </>
+            )}
+          </div>
+          <div className={cn('shop-foot-note', note && 'is-short')}>
+            {note || '\u00A0'}
+          </div>
+        </div>
       </div>
     </motion.div>
   )
