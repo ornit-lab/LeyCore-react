@@ -216,14 +216,17 @@
   .lava-icon::after { animation: none; opacity: .6; }
 }
 
-/* === РЕВОРК БОБНИТА: Шкала-капсула с градиентом === */
+/* === РЕВОРК БОБНИТА: Адаптивная шкала-капсула === */
 .arc-hunger-meter {
   position: absolute;
   left: 16px;
   top: 50%;
   transform: translateY(-50%);
+  
+  /* Десктопные размеры по умолчанию */
   width: 12px;
   height: 280px;
+  
   border-radius: 99px;
   overflow: visible;
   border: 1.5px solid rgb(255 255 255 / 0.2);
@@ -294,8 +297,7 @@
     0 0 20px rgb(255 255 255 / 0.5),
     0 0 30px currentColor;
   transition: 
-    /* без overshoot: раньше cubic-bezier(...,1.56,...) давал «прыжок» на каждом клике */
-    bottom 0.25s ease-out,
+    bottom 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
     background 0.3s ease,
     box-shadow 0.3s ease;
   z-index: 11;
@@ -379,5 +381,82 @@
       0 0 15px rgb(255 68 68 / 1), 
       0 0 30px rgb(255 68 68 / 0.7),
       0 0 45px rgb(255 68 68 / 0.4);
+  }
+}
+
+/* =========================================
+   МОБИЛЬНАЯ АДАПТАЦИЯ ШКАЛЫ
+   ========================================= */
+
+/* Планшеты и большие телефоны (< 1024px) */
+@media (max-width: 1024px) {
+  .arc-hunger-meter {
+    left: 12px;
+    width: 10px;
+    height: 220px;
+  }
+  
+  .arc-hunger-arrow {
+    right: -10px;
+    border-top-width: 6px;
+    border-bottom-width: 6px;
+    border-left-width: 10px;
+  }
+  
+  .arc-hunger-tick {
+    left: -2px;
+    right: -2px;
+  }
+}
+
+/* Мобильные телефоны (< 640px) */
+@media (max-width: 640px) {
+  .arc-hunger-meter {
+    left: 8px;
+    width: 8px;
+    height: 160px; /* Значительно меньше высота */
+    border-width: 1px;
+  }
+  
+  .arc-hunger-gradient {
+    inset: 1.5px;
+  }
+  
+  .arc-hunger-needle {
+    left: -2px;
+    right: -2px;
+    height: 3px;
+  }
+  
+  .arc-hunger-arrow {
+    right: -8px;
+    border-top-width: 5px;
+    border-bottom-width: 5px;
+    border-left-width: 8px;
+  }
+  
+  .arc-hunger-tick {
+    left: -2px;
+    right: -2px;
+  }
+  
+  .arc-hunger-trail {
+    height: 12px; /* Короче шлейф */
+  }
+}
+
+/* Очень маленькие экраны (< 380px) */
+@media (max-width: 380px) {
+  .arc-hunger-meter {
+    left: 6px;
+    width: 6px;
+    height: 120px;
+  }
+  
+  .arc-hunger-arrow {
+    right: -6px;
+    border-top-width: 4px;
+    border-bottom-width: 4px;
+    border-left-width: 6px;
   }
 }
