@@ -11,6 +11,7 @@ import { useTerraCore } from '@/store/useTerraCore'
 import { useAuth } from '@/store/useAuth'
 import { usePlayerTrackId } from '@/lib/player'
 import { useWeather } from '@/hooks/useWeather'
+import { useSnowCap } from '@/hooks/useSnowCap'
 import { useSocialSync } from '@/lib/useSocialSync'
 import { cn, sfx } from '@/lib/utils'
 import NowPlayingBar from '@/components/NowPlayingBar'
@@ -171,6 +172,7 @@ export default function Shell({ children }) {
   const unlocked = useTerraCore((s) => s.unlocked)
   const authStatus = useAuth((s) => s.status)
   useWeather()
+  useSnowCap()
   useSocialSync()
 
   const barVisible = Boolean(trackId) && pathname !== '/leykostaz'

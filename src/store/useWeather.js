@@ -13,6 +13,8 @@ export const WEATHER_DEFAULTS = {
   wind: 22,
   speed: 100,
   glow: true,
+  snowCap: true,
+  snowSettle: 5,
   bobnitEnabled: true,
   bobnitEvery: 14,
   mascotMode: 'auto',
@@ -101,6 +103,7 @@ export const useWeatherStore = create(
       partialize: (s) => ({
         enabled: s.enabled, mode: s.mode, manualKind: s.manualKind, manualPhase: s.manualPhase,
         intensity: s.intensity, density: s.density, wind: s.wind, speed: s.speed, glow: s.glow,
+        snowCap: s.snowCap, snowSettle: s.snowSettle,
                 bobnitEnabled: s.bobnitEnabled, bobnitEvery: s.bobnitEvery, mascotMode: s.mascotMode,
         coords: s.coords, data: s.data, kind: s.kind, phase: s.phase,
         status: s.status === 'granted' ? 'granted' : 'idle',

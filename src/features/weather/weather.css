@@ -330,3 +330,71 @@ html[data-phase="day"][data-climate="on"] .lamp-room-glow { opacity: .35; }
 @media (prefers-reduced-motion: reduce) {
   .wx-bobnit-zzz, .wx-bobnit-steam { animation: none; }
 }
+
+/* ================= СНЕГ НА КНОПКАХ И ВКЛАДКАХ ================= */
+/* Глубину слоя 0…1 пишет src/lib/snow.js в --snow-depth на <html>.
+   Шапка рисуется псевдоэлементом: раскладка не пересчитывается, DOM не мутирует. */
+html[data-snowcap="on"] :is(.btn, .chip, .wx-chip, .arc-tab, .wx-seg button, .wx-stepper button,
+  .nav-arcade-link, .nav-arcade-cluster > button, aside nav a,
+  header button:not(.lamp-btn), .auth-chip, .auth-door, .auth-swap) {
+  position: relative;
+  --snow-k: 1;
+}
+
+/* визуальный лимит слоя: у кнопок и ссылок он толще, у мелких чипов и вкладок — тоньше */
+html[data-snowcap="on"] :is(.chip, .wx-chip, .arc-tab, .wx-seg button, .wx-stepper button) {
+  --snow-k: .72;
+}
+
+html[data-snowcap="on"] :is(.btn, .chip, .wx-chip, .arc-tab, .wx-seg button, .wx-stepper button,
+  .nav-arcade-link, .nav-arcade-cluster > button, aside nav a,
+  header button:not(.lamp-btn), .auth-chip, .auth-door, .auth-swap)::after {
+  content: "";
+  position: absolute; left: 0; right: 0; top: 0;
+  height: calc(var(--snow-max, 7px) * var(--snow-k, 1) * var(--snow-scale, 1));
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  opacity: calc(.12 + var(--snow-depth, 0) * .88);
+  transform: scaleY(calc(.08 + var(--snow-depth, 0) * .92));
+  transform-origin: top center;
+  background-image:
+    radial-gradient(4px 6px at 12% 100%, #FFFFFF 64%, transparent 66%),
+    radial-gradient(6px 9px at 31% 100%, #FFFFFF 64%, transparent 66%),
+    radial-gradient(5px 7px at 49% 100%, #FFFFFF 64%, transparent 66%),
+    radial-gradient(7px 10px at 68% 100%, #FFFFFF 64%, transparent 66%),
+    radial-gradient(5px 8px at 88% 100%, #FFFFFF 64%, transparent 66%),
+    linear-gradient(180deg, #FFFFFF, rgb(240 248 255 / .97) 52%, rgb(214 232 250 / .80));
+  /* неровная нижняя кромка: снег не лежит идеальной полосой */
+  clip-path: polygon(0 0, 100% 0, 100% 60%, 95% 88%, 90% 62%, 85% 90%, 80% 64%, 75% 86%,
+    70% 60%, 65% 92%, 60% 64%, 55% 88%, 50% 62%, 45% 90%, 40% 66%, 35% 88%, 30% 60%,
+    25% 92%, 20% 64%, 15% 88%, 10% 62%, 5% 90%, 0 64%);
+}
+
+/* второй рисунок комков — соседние кнопки не выглядят близнецами */
+html[data-snowcap="on"] :is(.btn, .chip, .wx-chip, .arc-tab, .wx-seg button, .wx-stepper button,
+  .nav-arcade-link, .nav-arcade-cluster > button, aside nav a,
+  header button:not(.lamp-btn), .auth-chip, .auth-door, .auth-swap):nth-child(2n)::after {
+  background-image:
+    radial-gradient(5px 8px at 8% 100%, #FFFFFF 64%, transparent 66%),
+    radial-gradient(4px 6px at 27% 100%, #FFFFFF 64%, transparent 66%),
+    radial-gradient(7px 10px at 46% 100%, #FFFFFF 64%, transparent 66%),
+    radial-gradient(5px 7px at 67% 100%, #FFFFFF 64%, transparent 66%),
+    radial-gradient(6px 9px at 90% 100%, #FFFFFF 64%, transparent 66%),
+    linear-gradient(180deg, #FFFFFF, rgb(242 249 255 / .97) 50%, rgb(216 233 251 / .78));
+  clip-path: polygon(0 0, 100% 0, 100% 88%, 95% 62%, 90% 90%, 85% 66%, 80% 88%, 75% 62%,
+    70% 92%, 65% 64%, 60% 88%, 55% 62%, 50% 90%, 45% 66%, 40% 88%, 35% 62%, 30% 92%,
+    25% 64%, 20% 86%, 15% 62%, 10% 90%, 5% 64%, 0 84%);
+}
+
+/* слабое железо / режим lite: слой тоньше, чтобы псевдоэлементы не мешали */
+html[data-perf="lite"] { --snow-scale: .6; }
+
+@media (prefers-reduced-motion: reduce) {
+  /* рост слоя идёт шагами раз в секунду — без переходов и анимаций */
+  html[data-snowcap="on"] :is(.btn, .chip, .wx-chip, .arc-tab, .wx-seg button, .wx-stepper button,
+    .nav-arcade-link, .nav-arcade-cluster > button, aside nav a,
+    header button:not(.lamp-btn), .auth-chip, .auth-door, .auth-swap)::after {
+    transition: none;
+  }
+}

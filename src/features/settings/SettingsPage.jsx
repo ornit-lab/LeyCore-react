@@ -7,6 +7,8 @@ import {
 } from 'lucide-react'
 import { useWeatherStore, selectKind, selectPhase, selectActive, WEATHER_DEFAULTS } from '@/store/useWeather'
 import { useWeather } from '@/hooks/useWeather'
+import { useSnowPercent } from '@/hooks/useSnowCap'
+import { clearSnow } from '@/lib/snow'
 import { useLeycore } from '@/store/useLeycore'
 import { useLamp } from '@/store/useLamp'
 import { KIND_LABEL, PHASE_LABEL } from '@/lib/weatherApi'
@@ -80,6 +82,9 @@ export default function SettingsPage() {
   const toggleArcade = useLeycore((x) => x.toggleArcadeMode)
   const lampOn = useLamp((x) => x.on)
   const toggleLamp = useLamp((x) => x.toggle)
+
+  const snowPct = useSnowPercent()
+  const shakeSnow = () => { clearSnow(); sfx('tap'); toast('Снег стряхнули') }
 
   const [clockTick, setClockTick] = useState(0)
   useEffect(() => {
@@ -178,6 +183,24 @@ export default function SettingsPage() {
             <Row title="Свечение и дымка" sub="Солнечные лучи летом, мягкая дымка весной">
               <Switch on={s.glow} onChange={(v) => s.patch({ glow: v })} label="Свечение" />
             </Row>
+
+            <Row title="Снег на интерфейсе" sub="Шапки снега ложатся на кнопки, вкладки и ссылки навигации">
+              <Switch on={s.snowCap} onChange={(v) => s.patch({ snowCap: v })} label="Снег на интерфейсе" />
+            </Row>
+
+            <Row title="Скорость накопления" sub={`Полный слой за ${s.snowSettle} мин · сейчас ${snowPct}%`}>
+              <Slider value={s.snowSettle} min={1} max={15} onChange={(v) => s.patch({ snowSettle: v })} suffix=" мин" />
+            </Row>
+
+            <Row title="Слой снега" sub="Идёт снегопад — слой растёт до лимита, без снега тает">
+              <div className="flex items-center gap-2">
+                <span className="wx-val">{snowPct}%</span>
+                <Button variant="ghost" className="!py-2 !text-[.72rem]" disabled={!snowPct} onClick={shakeSnow}>
+                  <Snowflake size={13} /> Стряхнуть
+                </Button>
+              </div>
+            </Row>
+
 
             <Row title="Бобнит-прогнозист" sub="Выезжает с края, говорит 4 секунды и уезжает">
               <Switch on={s.bobnitEnabled} onChange={(v) => s.patch({ bobnitEnabled: v })} label="Бобнит" />
@@ -314,7 +337,7 @@ export default function SettingsPage() {
               <ul className="flex flex-col gap-1.5 text-[.76rem] leading-relaxed text-muted">
                 <li className="flex gap-2"><Wind size={12} className="mt-0.5 shrink-0 text-plum-hi" /> Осадки всегда важнее сезона: дождь и снег перекрывают лето.</li>
                 <li className="flex gap-2"><Lightbulb size={12} className="mt-0.5 shrink-0 text-brass-hi" /> Ночью лампа гасит темноту и горит теплее; днём она почти не нужна.</li>
-                <li className="flex gap-2"><Snowflake size={12} className="mt-0.5 shrink-0 text-info" /> Снег кладёт шапку на кнопки, весна вешает капли под них.</li>
+                <li className="flex gap-2"><Snowflake size={12} className="mt-0.5 shrink-0 text-info" /> Снег копит шапки на кнопках и вкладках: чем дольше сидишь, тем толще слой (лимит есть).</li>
                 <li className="flex gap-2"><Gamepad2 size={12} className="mt-0.5 shrink-0 text-rose-hi" /> Выключил привязку — чистая тема, лампа как обычно.</li>
               </ul>
             </Card>
