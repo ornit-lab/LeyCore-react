@@ -258,3 +258,50 @@
 @media (prefers-reduced-motion: reduce) {
   .tc-arrow, .echo-ring, .echo-sphere, .tc-mic-rays, .tc-flask-bub, .echo-steam i { animation: none; }
 }
+
+
+/* === НОВАЯ КОЛБА ЭХОСФЕРЫ === */
+.echo-flask-new {
+  position: relative;
+  width: 108px;
+  margin: 0 auto 12px;
+}
+
+.echo-flask-svg {
+  width: 100%;
+  display: block;
+  filter: drop-shadow(0 0 12px rgba(130, 87, 190, 0.3));
+}
+
+.echo-wave {
+  animation: echoWave 3s ease-in-out infinite;
+}
+
+@keyframes echoWave {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-10px); }
+}
+
+.echo-bubble {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  animation: echoBubble 2.5s ease-in infinite;
+}
+
+@keyframes echoBubble {
+  0% { transform: translateY(0) scale(0.5); opacity: 0; }
+  20% { opacity: 0.8; }
+  100% { transform: translateY(-40px) scale(1.2); opacity: 0; }
+}
+
+.echo-flask-count {
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--color-brass-hi);
+  margin-top: 8px;
+}
